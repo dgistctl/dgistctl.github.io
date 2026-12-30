@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 파이프라인으로 수업자료를 자동 생성한다 (Vol. 1, No. 2)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #ffffff; --page: #fafbfc; --ink: #1a1a2e; --sub: #4a5568; --muted: #718096;
+    --accent: #002D72; --accent2: #1a4a9b; --accent-soft: #D8E4F4; --line: #dfe5ee;
+    --warn: #7d4e00; --warn-bg: #fff3cd;
+    --good: #2d6a4f; --good-bg: #d8f3dc;
+    --serif: "Noto Serif KR", "Batang", "Nanum Myeongjo", serif;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+    background: var(--page); color: var(--ink); word-break: keep-all;
+    line-height: 1.85;
+  }
+
+  /* 상단 마스트헤드 */
+  .masthead {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead .inner {
+    max-width: 900px; margin: 0 auto; padding: 10px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .masthead .brand { font-size: 12.5px; font-weight: 800; color: var(--accent); letter-spacing: 1px; }
+  .masthead .brand small { font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 8px; }
+
+  /* 저널 기사 헤더 */
+  .jband { background: var(--accent); height: 6px; }
+  .hero { background: var(--bg); border-bottom: 1px solid var(--line); }
+  .hero .inner { max-width: 760px; margin: 0 auto; padding: 48px 20px 36px; }
+  .hero .arttype {
+    display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 2px;
+    color: var(--accent2); border: 1px solid var(--accent2); border-radius: 3px;
+    padding: 3px 10px; margin-bottom: 18px; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(26px, 4.6vw, 42px); font-weight: 900;
+    line-height: 1.42; margin-bottom: 16px; color: var(--ink);
+  }
+  .hero .lede { font-size: clamp(14px, 1.8vw, 17px); line-height: 1.8; color: var(--sub); max-width: 640px; }
+  .hero .meta {
+    margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line);
+    font-size: 12.5px; color: var(--muted); line-height: 1.9;
+  }
+  .hero .meta b { color: var(--accent); }
+
+  /* 본문 컨테이너 */
+  .paper { background: var(--bg); }
+  .article { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  /* 인페이지 내비 */
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 10px; }
+  .toc a {
+    font-size: 12.5px; font-weight: 700; color: var(--accent2);
+    background: var(--accent-soft); border-radius: 999px; padding: 6px 13px; text-decoration: none;
+  }
+
+  .policy {
+    background: #fafafa; border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 18px; font-size: 12.5px; color: var(--sub); line-height: 1.9; margin: 28px 0;
+  }
+  .policy b { color: var(--accent); }
+
+  /* 섹션 구분자 */
+  .sechead {
+    font-family: var(--serif);
+    margin: 64px 0 8px; padding-bottom: 10px; border-bottom: 2px solid var(--accent);
+    font-size: 15px; font-weight: 700; color: var(--accent);
+    letter-spacing: 1px;
+  }
+
+  /* 이번 호 요약 카드 */
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 20px 0 8px; }
+  .fact {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .fact .lbl { font-size: 11.5px; font-weight: 700; letter-spacing: 1px; color: var(--muted); margin-bottom: 6px; }
+  .fact .big { font-size: 15px; font-weight: 800; color: var(--accent); line-height: 1.45; }
+
+  /* 아이템 기사 */
+  .item { margin: 44px 0 0; }
+  .item .no {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--accent); color: #fff; font-size: 18px; font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .item h2 { font-family: var(--serif); font-size: clamp(19px, 2.8vw, 25px); font-weight: 700; line-height: 1.5; margin-bottom: 14px; }
+  .item p.body { font-size: 15.5px; margin-bottom: 16px; }
+  .item p.body b, ul.arrows b { color: var(--accent); }
+
+  ul.arrows { list-style: none; margin: 0 0 16px; }
+  ul.arrows li {
+    font-size: 14.5px; line-height: 1.8; padding: 10px 0 10px 26px;
+    position: relative; border-bottom: 1px solid #f0f3f8;
+  }
+  ul.arrows li:last-child { border-bottom: none; }
+  ul.arrows li::before { content: "►"; position: absolute; left: 2px; top: 12px; color: var(--accent2); font-size: 10px; }
+
+  .caveat {
+    background: #fbfaf3; border: 1px solid #e8e4c9; border-radius: 10px;
+    padding: 12px 17px; font-size: 13.5px; color: var(--warn); line-height: 1.75; margin-bottom: 14px;
+  }
+  .caveat b { font-weight: 800; }
+
+  .src a, .lensbox a, p.body a, ul.arrows a { color: var(--accent2); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+  .src a:hover, .lensbox a:hover { text-decoration-style: solid; }
+  .src { font-size: 12px; color: var(--muted); line-height: 1.75; padding-top: 4px; }
+  .bdg {
+    display: inline-block; padding: 1px 6px; border-radius: 3px;
+    font-size: 10px; font-weight: 700; margin-right: 4px; vertical-align: 1px;
+  }
+  .bdg.r { background: var(--good-bg); color: var(--good); }
+  .bdg.p { background: #fff3cd; color: var(--warn); }
+  .bdg.x { background: #fde8e8; color: #b03030; }
+  .bdg.o { background: #f1f5f9; color: #4a5568; }
+
+  .lensbox {
+    background: #f8fafd; border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 12px; padding: 22px 26px; margin: 20px 0;
+  }
+  .lensbox h3 { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+  .lensbox p { font-size: 14.5px; line-height: 1.9; margin-bottom: 12px; }
+  .lensbox p:last-child { margin-bottom: 0; }
+  .lensbox b { color: var(--accent); }
+  .lensbox .src { margin-top: 8px; }
+
+  .footer {
+    background: var(--accent); color: rgba(255,255,255,0.85);
+    padding: 40px 20px 48px; text-align: center; font-size: 12.5px; line-height: 2;
+  }
+  .footer b { color: #fff; }
+  .footer a { color: #cfe0f7; }
+
+  .totop {
+    position: fixed; right: 22px; bottom: 22px; z-index: 60;
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 18px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; box-shadow: 0 4px 14px rgba(0,45,114,0.3);
+  }
+
+  @media (max-width: 640px) {
+    .hero .inner { padding: 40px 18px 30px; }
+    .article { padding: 32px 16px 64px; }
+  }
+</style>
+
+<style id="design-upgrade">
+  /* ===== 디자인 업그레이드 (2026-08-28) — 6개 글로벌 대학 발행물 비교 근거 ===== */
+  :root { --rail: 250px; --col: 720px; --gap: 56px; --ink2: #2b3446; --fog: #f5f7fa; --rule: #d9dee7; }
+  body { line-height: 1.78; }
+
+  /* 마스트헤드: 얇게(THE 56px·Columbia 66px 수준), 아카이브 경로 */
+  .masthead .inner { padding: 9px 20px; max-width: calc(var(--col) + var(--rail) + var(--gap) + 40px); }
+  .masthead .brand { font-size: 12px; letter-spacing: 1.5px; }
+  .masthead .brand small { display: none; }
+  .masthead .crumb { font-size: 12px; color: var(--muted); }
+  .masthead .crumb a { color: var(--accent2); text-decoration: none; font-weight: 700; }
+  .masthead .crumb a:hover { text-decoration: underline; }
+  .masthead .crumb span::before { content: "›"; margin: 0 7px; color: var(--rule); }
+
+  /* 기사 헤더 */
+  .hero .inner { max-width: calc(var(--col) + var(--rail) + var(--gap) + 40px); padding: 44px 20px 30px; }
+  .hero h1 { max-width: 820px; letter-spacing: -0.2px; }
+  .hero .lede { max-width: 680px; font-size: 16px; }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 12.5px; }
+  .hero .meta b { font-weight: 700; }
+
+  /* 2단 그리드: 본문 + 우측 레일 */
+  .paper .article {
+    display: grid; grid-template-columns: minmax(0, var(--col)) var(--rail);
+    column-gap: var(--gap); max-width: calc(var(--col) + var(--rail) + var(--gap) + 40px);
+    padding: 36px 20px 72px;
+  }
+  .paper .article > * { grid-column: 1; min-width: 0; }
+  .paper .article > .rail { grid-column: 2; grid-row: 1 / span 600; align-self: start; position: sticky; top: 58px; }
+  .paper .article > .toc { display: none; }
+
+  .rail { font-size: 12.5px; color: var(--sub); }
+  .rail .rlabel { font-size: 10.5px; letter-spacing: 2px; font-weight: 800; color: var(--accent); margin-bottom: 10px; }
+  .rail nav a {
+    display: block; padding: 6px 0 6px 12px; border-left: 2px solid var(--rule);
+    color: var(--sub); text-decoration: none; line-height: 1.45;
+  }
+  .rail nav a:hover { color: var(--accent); }
+  .rail nav a.on { border-left-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .rail .rbox { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--rule); }
+  .rail .legend .bdg { margin-right: 6px; }
+  .rail .legend div { margin: 5px 0; line-height: 1.5; }
+  .rail .cite { font-size: 12px; line-height: 1.6; color: var(--ink2); word-break: keep-all; }
+  .rail button.copy {
+    margin-top: 8px; font: inherit; font-size: 12px; font-weight: 700; color: var(--accent);
+    background: var(--fog); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 12px; cursor: pointer;
+  }
+  .rail button.copy:hover { background: var(--accent-soft); }
+  .rail button.copy:focus-visible, .rail nav a:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+
+  /* 본문 타이포 */
+  .item p.body { font-size: 16px; line-height: 1.8; }
+  ul.arrows li { font-size: 15px; line-height: 1.78; }
+  .lensbox p { font-size: 15px; line-height: 1.82; }
+  .summary .itm { font-size: 15.5px; line-height: 1.75; }
+  .hanmadi { font-size: 15.5px; }
+
+  /* 시그니처: 여백에 걸린 명조 장부 숫자 */
+  .item { position: relative; }
+  .item .no {
+    position: absolute; left: -76px; top: -6px; width: 60px; height: auto;
+    background: none; color: var(--accent); font-family: var(--serif);
+    font-size: 44px; font-weight: 900; line-height: 1; text-align: right; letter-spacing: -1px;
+  }
+  .sechead { font-size: 14px; letter-spacing: 1.5px; }
+
+  /* 말미(참고문헌·다른 호·구독) */
+  .endmatter { margin-top: 64px; }
+  .endmatter .sechead { margin-top: 44px; }
+  ol.refs { padding-left: 0; list-style: none; counter-reset: ref; }
+  ol.refs li {
+    position: relative; padding: 9px 0 9px 36px; border-bottom: 1px solid #f0f3f8;
+    font-size: 13.5px; line-height: 1.65; color: var(--ink2);
+  }
+  ol.refs li::before {
+    counter-increment: ref; content: counter(ref);
+    position: absolute; left: 0; top: 10px; font-family: var(--serif); font-weight: 700; color: var(--accent);
+  }
+  ol.refs li a { color: var(--accent2); text-decoration: underline dotted; text-underline-offset: 3px; }
+  ol.refs li small { color: var(--muted); margin-left: 6px; }
+  .issues { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .issues a {
+    display: block; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 10px;
+    text-decoration: none; color: var(--ink); background: #fff;
+  }
+  .issues a:hover { border-color: var(--accent2); }
+  .issues .v { font-size: 11px; color: var(--accent2); font-weight: 700; letter-spacing: 0.5px; }
+  .issues .t { font-family: var(--serif); font-size: 14.5px; font-weight: 700; line-height: 1.5; margin-top: 3px; }
+  .subscribe {
+    margin-top: 20px; padding: 18px 22px; background: var(--fog); border: 1px solid var(--rule); border-radius: 10px;
+    font-size: 14px; line-height: 1.7; color: var(--ink2);
+  }
+  .subscribe b { color: var(--accent); }
+  .subscribe a { color: var(--accent2); font-weight: 700; }
+  .totop { display: none; }
+
+  /* 좁은 화면: 레일 접고 칩 내비 sticky */
+  @media (max-width: 1079px) {
+    .paper .article { display: block; max-width: 780px; }
+    .paper .article > .rail { display: none; }
+    .paper .article > .toc { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; position: sticky; top: 44px; z-index: 40; background: rgba(255,255,255,0.97); padding: 8px 0; margin: 0 0 8px; border-bottom: 1px solid var(--rule); }
+    .paper .article > .toc::-webkit-scrollbar { display: none; }
+    .paper .article > .toc a { white-space: nowrap; flex: 0 0 auto; }
+    .item .no { position: static; font-size: 30px; text-align: left; width: auto; margin-bottom: 8px; display: block; }
+  }
+  @media (max-width: 640px) {
+    .issues { grid-template-columns: 1fr; }
+    .hero .meta { gap: 4px 14px; }
+    .masthead .brand { white-space: nowrap; font-size: 11px; letter-spacing: 1px; }
+    .masthead .crumb span { display: none; }
+  }
+
+  /* 인쇄: 내비·레일·CTA 숨기고 링크 URL 노출 */
+  @media print {
+    .masthead, .rail, .toc, .subscribe, .issues, .totop { display: none !important; }
+    body { background: #fff; color: #000; line-height: 1.6; }
+    .paper .article { display: block; max-width: none; padding: 0; }
+    .jband { display: none; }
+    .hero { border: 0; }
+    .footer { background: none; color: #333; padding: 12px 0; }
+    .src a::after, ol.refs a::after { content: " (" attr(href) ")"; font-size: 11px; color: #555; }
+    .item, .lensbox, .caveat, table.box { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+
+<!-- journal-layer -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/journal.css">
+<script src="../assets/journal.js" defer></script>
+<!-- /journal-layer -->
+</head>
+<body data-vol="2">
+
+<div class="masthead">
+  <div class="inner">
+    <div class="brand">DGIST CTL · AI 활용 교수법 트렌드 리포트</div>
+    <div class="crumb"><a href="../">아카이브</a><span>Vol. 1, No. 2 (2026년 5월)</span><a href="../en/vol2/" style="margin-left:14px">English</a></div>
+  </div>
+</div>
+
+<div class="jband"></div>
+<div class="hero">
+  <div class="inner">
+    <div class="arttype">Report · 리포트</div>
+    <h1>AI 파이프라인으로 수업자료를 자동 생성한다</h1>
+    <p class="lede">DGIST 학내 단일 사례 심층 분석 — 교재 → 슬라이드 → 과제를 하나의 파이프라인으로.</p>
+    <div class="meta">
+      <b>AI 활용 교수법 트렌드 리포트</b> · Vol. 1, No. 2 (2026년 5월)<br>
+      발행: DGIST 교수학습센터(CTL) · 문의: ctl@dgist.ac.kr
+    </div>
+  </div>
+</div>
+
+<div class="paper">
+<div class="article">
+    <aside class="rail" aria-label="기사 안내">
+      <div class="rlabel">이 글에서</div>
+      <nav id="railnav"></nav>
+      <div class="rbox">
+        <div class="rlabel">근거 등급</div>
+        <div class="legend">
+          <div><span class="bdg r">[연구]</span>동료심사 연구</div>
+          <div><span class="bdg p">[예비연구]</span>프리프린트</div>
+          <div><span class="bdg i" style="background:#dbeafe;color:#1a4a9b;">[기관보고서]</span>기관 발행 보고서</div>
+          <div><span class="bdg o">[공개자료]</span>실무 도구·벤치마크</div>
+        </div>
+      </div>
+      <div class="rbox">
+        <div class="rlabel">이 글 인용하기</div>
+        <div class="cite" id="citetext"></div>
+        <button class="copy" id="copycite" type="button">인용문 복사</button>
+      </div>
+    </aside>
+
+
+  <div class="toc">
+    <a href="#sec1">🏫 DGIST 현장 사례 (1)</a>
+    <a href="#sec2">⚙ 3단계 프레임워크 (2–4)</a>
+    <a href="#sec3">💡 방법론과 설계 (5–6)</a>
+    <a href="#sec4">⚠ 확장과 한계 (7–8)</a>
+    <a href="#sec5">🔎 편집자 렌즈</a>
+  </div>
+
+  <div class="policy">
+    <b>편집 방침</b> 발행일 기준 12개월 이내 자료(이론 참조 별도) · 고등교육 현장 적용 가능성 · 원문 확인 가능 출처만 수록 · 본 호는 DGIST 학내 단일 사례 심층 분석 형식
+  </div>
+
+  <div class="sechead">이번 호 요약</div>
+  <div class="facts">
+    <div class="fact"><div class="lbl">핵심 접근</div><div class="big">3단계 AI 자동화 파이프라인</div></div>
+    <div class="fact"><div class="lbl">도구 조합</div><div class="big">ChatGPT + Windsurf + Claude Code</div></div>
+    <div class="fact"><div class="lbl">생성 범위</div><div class="big">교재 → 슬라이드 → 과제 일괄</div></div>
+    <div class="fact"><div class="lbl">핵심 가치</div><div class="big">효율성 × 품질 × 확장성</div></div>
+  </div>
+
+  <div class="sechead" id="sec1">🏫 DGIST 현장 사례 · In-house Case</div>
+
+  <div class="item">
+    <div class="no">1</div>
+    <h2>AI가 교재·슬라이드·과제를 하나의 파이프라인으로 생성한다 — DGIST 교수의 실증 프레임워크</h2>
+    <p class="body">DGIST 전기전자컴퓨터공학과 전민석 교수(PLX Lab)는 2025년 11월 4일 DGIST 원내 AI 활용 경진대회 교육·연구 부문에서 "AI를 활용한 수업자료 자동 생성 프레임워크"를 발표하고 아이디어상을 수상했다. 이 프레임워크는 ChatGPT, Windsurf, Claude Code를 순차적으로 연결해 수업의 기반 문헌(교재), 슬라이드, 과제를 하나의 자동화 파이프라인으로 생성한다. 전 교수는 자료구조(Data Structure) 과목을 실제 적용 사례로 발표했으며, <b>발표 슬라이드 자체도 이 프레임워크의 산출물이었다.</b></p>
+    <ul class="arrows">
+      <li>수업 내용을 마크다운(.md)으로 구조화 → 이를 단일 소스로 슬라이드·과제 파생</li>
+      <li>단계별 최적 AI 도구 조합: 기반 문헌(ChatGPT+Windsurf) → 슬라이드(Claude Code+Beamer) → 과제(Claude Code)</li>
+      <li>생성 코드·과목 페이지를 GitHub에 전부 공개해 외부에서 재현 가능</li>
+    </ul>
+    <p class="src">출처: <a href="https://dgistpl.github.io/talks/" target="_blank" rel="noopener">전민석, AI를 활용한 수업자료 자동 생성 프레임워크, 2025.11.04</a> · <span class="bdg o">[언론]</span><a href="https://dgistdna.com/1021" target="_blank" rel="noopener">DGIST DNA(학생신문), 2025.11.22</a></p>
+  </div>
+
+  <div class="sechead" id="sec2">⚙ 3단계 프레임워크 · Three-Stage Framework</div>
+
+  <div class="item">
+    <div class="no">2</div>
+    <h2>1단계 — ChatGPT + Windsurf로 수업 전체를 마크다운 교재로 구조화한다</h2>
+    <p class="body">1단계 목표는 수업에서 배울 내용 전체를 마크다운(.md) 문헌으로 생성하는 것이다. ChatGPT에 학습 로드맵을 마크다운 형식으로 요청해 수업 전체 구조(Roadmap.md)를 얻는다. 이어 AI 기반 개발 환경인 Windsurf에서 Cascade Code 에이전트로 단원별 세부 내용 파일을 순차 생성한다. 결과로 DataStructure/topics/ 폴더 아래 Arrays, Stacks, Trees 등 단원별 .md 파일이 완성된다.</p>
+    <ul class="arrows">
+      <li>ChatGPT 프롬프트: "I want to learn what data structures are... Would you please create a Learning Roadmap for me? Please describe the Roadmap using markdown format."</li>
+      <li>Windsurf 프롬프트: "This is a learning roadmap. Create a list of markdown files for each topic. For each topic, write an introduction and list of knowledge points."</li>
+      <li>사용 도구: ChatGPT(대화형 AI, 로드맵 아이디어 발상) + Windsurf(AI 기반 개발 환경, 마크다운 파일 자동 작성)</li>
+    </ul>
+    <p class="src">출처: <a href="https://dgistpl.github.io/talks/" target="_blank" rel="noopener">전민석, AI를 활용한 수업자료 자동 생성 프레임워크, 2025.11.04</a> · <a href="https://dgistpl.github.io/papers/AI_Usage_Presentation.pdf" target="_blank" rel="noopener">원문 PDF</a></p>
+  </div>
+
+  <div class="item">
+    <div class="no">3</div>
+    <h2>2단계 — Claude Code + Beamer LaTeX으로 전문 수업 슬라이드를 코드로 생성한다</h2>
+    <p class="body">2단계에서는 1단계의 마크다운 문헌을 기반으로 수업 슬라이드를 생성한다. 학술·전문 발표용 LaTeX 슬라이드 클래스인 Beamer(CleanEasy 템플릿)와 Claude Code를 조합했다. Claude Code를 프로젝트 루트(DataStructure/)에서 실행하고 /init 명령으로 전체 코드베이스를 이해시킨 뒤, 마크다운 내용과 Beamer 템플릿을 지정해 슬라이드(.tex) 생성을 지시했다. 결과물은 학술 발표 형식의 슬라이드 세트로, GitHub 저장소의 slides/ 폴더에서 .tex 소스와 함께 확인 가능하다.</p>
+    <ul class="arrows">
+      <li>Claude Code 프롬프트 핵심: "topics/Stack.md 내용 기반으로, slides/BeamerTemplate 템플릿을 참조해 slides/Stack/stack.tex를 생성하라"</li>
+      <li>Beamer 기반으로 수식·코드 블록·다단 레이아웃 등 이공계 강의 형식에 최적화</li>
+      <li>작업 순서: slides/ 폴더 생성 → Beamer 템플릿 선택 → Claude Code 실행 → /init → 슬라이드 생성 프롬프트 입력</li>
+    </ul>
+    <p class="src">출처: <a href="https://dgistpl.github.io/talks/" target="_blank" rel="noopener">전민석, AI를 활용한 수업자료 자동 생성 프레임워크, 2025.11.04</a> · <a href="https://dgistpl.github.io/papers/AI_Usage_Presentation.pdf" target="_blank" rel="noopener">원문 PDF</a></p>
+  </div>
+
+  <div class="item">
+    <div class="no">4</div>
+    <h2>3단계 — Claude Code로 구현 과제·응용 코드·테스트 코드를 자동 생성한다</h2>
+    <p class="body">3단계에서는 동일한 마크다운 문헌과 슬라이드를 기반으로 과제를 생성한다. Claude Code에 "스택 자료구조의 핵심 함수를 구현하는 stack.py와 이를 활용하는 application.py를 생성하고, 이후 핵심 함수를 숨겨 학생 과제로 만들겠다"고 지시했다. 결과물은 README.md, stack.py, application.py, test_stack.py 4개 파일로 구성된 완성 과제 패키지다.</p>
+    <ul class="arrows">
+      <li>Claude Code 프롬프트 핵심: "stack.py에 스택 핵심 함수를 구현하고, application.py에 이를 활용하는 코드를 작성하라. 핵심 함수를 나중에 숨겨 학생 과제로 사용할 것"</li>
+      <li>test_stack.py로 자동 채점 기반 마련, README.md에 과제 설명 자동 포함</li>
+      <li>문헌→슬라이드→과제가 동일 소스(마크다운)에서 파생되므로 구조 일관성 확보 (빈칸 채우기 과제의 인지 부하 적합성은 편집자 렌즈 Sweller 항목 참조)</li>
+    </ul>
+    <p class="src">출처: <a href="https://github.com/MinseokJGit/DataStructure/" target="_blank" rel="noopener">MinseokJGit/DataStructure, GitHub, 2025</a> · <a href="https://dgistpl.github.io/talks/" target="_blank" rel="noopener">전민석, 수업자료 자동 생성 프레임워크, 2025.11.04</a> · <a href="https://dgistpl.github.io/papers/AI_Usage_Presentation.pdf" target="_blank" rel="noopener">원문 PDF</a></p>
+  </div>
+
+  <div class="sechead" id="sec3">💡 방법론과 설계 · Design Principles</div>
+
+  <div class="item">
+    <div class="no">5</div>
+    <h2>세 단계를 관통하는 공통 프롬프트 패턴: "맥락 우선, 구조 명시, 파일명 지정"</h2>
+    <p class="body">전 교수의 프롬프트에는 일관된 구조가 있다. ① 현재 가르치는 과목과 자료 위치를 먼저 설명하고, ② AI가 참조해야 할 파일·폴더 구조를 명시하며, ③ 원하는 결과물의 파일명과 저장 위치를 구체적으로 지정한다. 이 패턴은 AI에게 충분한 작업 맥락을 제공해 일관된 출력을 유도한다. Claude Code의 /init 명령으로 전체 프로젝트 맥락을 사전에 파악시키는 것이 핵심이다.</p>
+    <ul class="arrows">
+      <li>공통 구조: "나는 현재 [과목]을 [소스 위치]를 기반으로 가르치고 있다 → [참조 파일]을 참조해서 → [결과 파일명]을 생성하라"</li>
+      <li>DataStructure/ 단일 루트에서 모든 산출물이 파생되는 단일 코드베이스 구조가 일관성의 핵심</li>
+      <li>이 패턴은 자료구조 과목에 한정되지 않고, 마크다운으로 내용을 구조화할 수 있는 어떤 과목에도 적용 가능</li>
+    </ul>
+    <p class="src">출처: <a href="https://dgistpl.github.io/talks/" target="_blank" rel="noopener">전민석, AI를 활용한 수업자료 자동 생성 프레임워크, 2025.11.04</a> · <a href="https://dgistpl.github.io/papers/AI_Usage_Presentation.pdf" target="_blank" rel="noopener">원문 PDF</a></p>
+  </div>
+
+  <div class="item">
+    <div class="no">6</div>
+    <h2>효율성 × 품질 × 확장성: 이 프레임워크가 실제로 보여준 세 가지 가치</h2>
+    <p class="body">전 교수가 제시한 핵심 가치는 효율성(시간 절감) × 품질(전문적 결과물) × 확장성(타 과목·형식 적용)이다. 프레임워크는 자료구조 과목에서 시범 적용됐으며, 생성된 과목 페이지와 코드가 GitHub에 공개돼 있다. 2026년에는 "Automated Lecture Notes and Slides Generation" 세미나와 "How to Learn Course Content Using AI" 세미나도 예정돼 있어, 교수·학생 양방향으로 확장하고 있다.</p>
+    <ul class="arrows">
+      <li>효율성: 교재·슬라이드·과제를 별도 제작하던 반복 작업이 자동화 파이프라인으로 전환</li>
+      <li>품질: LaTeX/Beamer 전문 슬라이드, Python 과제 코드, 자동 채점용 테스트 코드까지 자동 생성</li>
+      <li>확장성: 발표자가 제시한 계획에 따르면 CSE307(프로그래밍 언어), IC637(프로그램 분석) 등 타 과목 및 학술 발표 자료까지 적용 확장 예정</li>
+    </ul>
+    <div class="caveat"><b>단서</b> — 위 가치는 자료 산출 차원의 평가이며, 학습 결과 데이터(시험·전이·만족도)와 교수법 혁신 차원(능동학습·형성평가·자기조절학습)은 본 발표 범위 밖에 있다. 효율성·품질·확장성이 학습 효과로 전환되려면 절감된 시간이 학습 활동·피드백 설계에 재투입되어야 한다(상세는 편집자 렌즈 통합 평가 참조).</div>
+    <p class="src">출처: <a href="https://dgistpl.github.io/courses/ai_ds/2025/" target="_blank" rel="noopener">전민석, Data Structures (AI-generated course page), DGIST PLX Lab, 2025</a> · <a href="https://github.com/MinseokJGit/DataStructure/" target="_blank" rel="noopener">MinseokJGit/DataStructure, GitHub</a></p>
+  </div>
+
+  <div class="sechead" id="sec4">⚠ 확장과 한계 · Extension and Limits</div>
+
+  <div class="item">
+    <div class="no">7</div>
+    <h2>프레임워크는 이미 3단계 세미나로 공개됐다 — 숙련도별 자기 주도 학습 경로 제공</h2>
+    <p class="body">전 교수는 이 프레임워크를 2026년 PLX Lab 세미나 "Claude Code for Automated Lecture Notes and Slides Generation"으로 공개했다. 세미나는 Beamer·Claude Code 경험 수준에 따라 3단계 학습 경로를 제공하며, 설치 가이드부터 고급 적용까지 단계별로 접근할 수 있다. 발표 슬라이드 자체도 이 파이프라인으로 생성됐으며, 생성된 강의 코드와 과목 페이지도 공개돼 있다.</p>
+    <ul class="arrows">
+      <li>Level 1 (초급): Claude Code 설치 직후 또는 Beamer 미경험자 → 단계별 가이드로 강의 노트·슬라이드 한 세트 생성</li>
+      <li>Level 2 (중급): Beamer 경험자 → 기존 Beamer 자료를 Claude Code와 결합해 자동 생성 흐름으로 전환</li>
+      <li>Level 3 (고급): Beamer·Claude Code·AI 에디터 현 사용자 → 전체 파이프라인 고급 활용 (ep9 외부 자료 연동)</li>
+    </ul>
+    <p class="src">출처: <a href="https://dgistpl.github.io/courses/claude_code/2026/" target="_blank" rel="noopener">Claude Code for Automated Lecture Notes and Slides Generation, PLX Lab, 2026</a></p>
+  </div>
+
+  <div class="item">
+    <div class="no">8</div>
+    <h2>이 프레임워크를 그대로 도입할 때 점검해야 할 세 가지 한계</h2>
+    <p class="body">이 프레임워크는 DGIST 이공계 특성에 최적화된 실증 사례이며, 범용 도입 전 다음을 점검해야 한다. 첫째, AI가 생성한 교재·슬라이드·과제의 <b>내용 정확성 검증 책임은 교수자에게 있다.</b> 둘째, Beamer + LaTeX 환경은 비숙련자에게 설치·설정 진입 장벽이 있을 수 있다. 셋째, Claude Code(유료)와 Windsurf 사용에 따른 라이선스 및 비용을 확인해야 한다.</p>
+    <ul class="arrows">
+      <li>AI 생성 내용 오류 검증: 기술적 정확성·최신성·참고문헌 유무 확인 필수</li>
+      <li>LaTeX 비숙련자를 위한 대안 도구(Markdown+Marp, Google Slides 자동화 등) 검토 필요</li>
+      <li>DGIST 구성원을 위한 AI 도구 접근권·사용 비용 지원·데이터 보안 정책 확인 권장</li>
+      <li>적용 범위 제한: 본 사례는 코드 기반 이공계 과목(자료구조)에 LaTeX/Beamer 숙련 교수자가 적용한 실증이며, 인문사회·실험과학·예술 과목으로의 확장 가능성은 별도 검증 필요</li>
+      <li>이중 자동화 루프(교수자−AI−학생−AI) 발생 가능성 — AI 활용 허용 범위와 출처 표기 기준을 과제 지시문에 사전 명시 권장 (상세 분석은 편집자 렌즈 참조)</li>
+    </ul>
+    <p class="src">출처: DGIST CTL 자체 검토 의견</p>
+  </div>
+
+  <div class="sechead" id="sec5">🔎 편집자 렌즈 · Editorial Lens</div>
+
+  <p class="src" style="font-size:14.5px; color:var(--ink); line-height:1.85; margin-top:16px;">이 사례를 교육 이론 렌즈로 점검한다. 기준은 교수자 효율이 아니라 <b style="color:var(--accent);">학습이 실제로 일어나는가</b>이며, 본 호의 핵심 진단은 Materials Generation에서 Teaching Innovation으로의 전환 조건이다.</p>
+
+  <div class="lensbox">
+    <h3>Vygotsky — 스캐폴딩과 인지 내면화</h3>
+    <p>자동생성 자료가 수업 중 교수자의 ZPD(근접발달영역) 스캐폴딩을 직접 대체하지는 않는다. 그러나 교수자가 자료를 직접 작성하는 과정은 콘텐츠를 내면화하는 인지 경험이기도 하다. 이 과정이 단축되면 수업 중 학생의 오개념을 포착하고 즉각 개입하는 역량도 함께 약화될 수 있다. <b>자료 준비와 수업 역량은 분리되지 않는다.</b></p>
+    <p class="src"><span class="bdg r">[연구]</span>Vygotsky, L. S. (1978). Mind in Society. Harvard University Press.</p>
+  </div>
+
+  <div class="lensbox">
+    <h3>Hattie — 자료 품질과 학습 효과의 거리</h3>
+    <p>Hattie의 메타분석(2009)에서 교수 자료(instructional materials)의 effect size는 약 0.4다. 교수자 피드백(0.70)과 명시적 교수법(0.57)이 더 높다. <b>전문적 슬라이드는 학습 효과의 충분조건이 아니다.</b> 이 프레임워크로 절감된 시간이 수업 중 피드백과 상호작용에 재투자될 때 비로소 학습 효과가 실현될 수 있다.</p>
+    <p class="src"><span class="bdg r">[연구]</span>Hattie, J. (2009). Visible Learning. Routledge.</p>
+  </div>
+
+  <div class="lensbox">
+    <h3>Biggs — 구성적 정렬 없는 자동화</h3>
+    <p>Biggs의 구성적 정렬(Constructive Alignment)은 학습 목표·학습 활동·평가 세 요소가 일관되게 연결돼야 한다고 요구한다. 이 프레임워크에서 ChatGPT가 생성한 '학습 로드맵'이 학습 목표를 대신하지만, 그것이 DGIST 교육과정의 실제 수행 목표와 정렬되는지는 확인되지 않는다. <b>구조적으로 일관된 자료가 학생이 무엇을 할 수 있어야 하는가라는 질문에 자동으로 답하지는 않는다.</b></p>
+    <p class="src"><span class="bdg r">[연구]</span>Biggs, J. (1996). Enhancing teaching through constructive alignment. Higher Education, 32(3), 347–364.</p>
+  </div>
+
+  <div class="lensbox">
+    <h3>Sweller — 인지부하와 과제 설계</h3>
+    <p>Sweller의 인지부하 이론(Cognitive Load Theory)에서 효과적인 과제 설계는 완성 예시(worked example) → 점진적 빈칸 채우기 → 독립 문제해결 순서를 따른다. AI가 생성한 stack.py의 '핵심 함수 숨기기' 방식이 이 순서에서 어느 단계에 해당하는지, 학생의 선행 지식과 인지 수준에 맞게 조정됐는지는 자동화로 보장되지 않는다. <b>자료의 형식적 완결성이 인지 최적화를 보장하지는 않는다.</b></p>
+    <p class="src"><span class="bdg r">[연구]</span>Sweller, J. (1988). Cognitive load during problem solving. Cognitive Science, 12(2), 257–285.</p>
+  </div>
+
+  <div class="lensbox">
+    <h3>통합 평가 — TPACK · SAMR · Active Learning 종합</h3>
+    <p><b>TPACK</b> (Mishra &amp; Koehler · Technology · Pedagogy · Content) — 본 사례는 Technology Knowledge가 두드러지나, Pedagogical Knowledge 차원의 변화(능동학습 활동 설계, 형성평가, 자기조절학습 지원)는 자동화 범위 밖이다.</p>
+    <p><b>SAMR</b> (Puentedura · Substitution → Augmentation → Modification → Redefinition) — 본 사례는 자료 제작 노동의 Augmentation(향상) 단계에 해당하며, 학습 경험을 새로 정의하는 Redefinition(재정의) 단계로의 이행은 별도 설계가 필요하다.</p>
+    <p><b>Bloom 인지 수준</b> — 빈칸 채우기 과제가 적용(Apply) 수준에 집중되어, 분석·평가·창조 수준 활동은 별도 설계로 보완되어야 한다.</p>
+    <p>요컨대 본 프레임워크는 <b>Teaching Materials Generation</b>에 해당하며, <b>Teaching Innovation</b>으로 전환되려면 절감된 시간이 능동학습·형성평가·피드백 설계에 재투입되어야 한다.</p>
+    <p class="src"><span class="bdg r">[연구]</span>Mishra, P., &amp; Koehler, M. J. (2006). TPACK. Teachers College Record, 108(6) · Puentedura, R. R. (2006). SAMR Model · Anderson, L. W., &amp; Krathwohl, D. R. (2001). A Taxonomy for Learning, Teaching, and Assessing. Longman.</p>
+  </div>
+
+  <div class="lensbox">
+    <h3>학문적 진실성 — AI가 만든 과제를 AI가 푸는 이중 루프</h3>
+    <p>이 프레임워크의 가장 즉각적인 교수법적 쟁점은 학문적 진실성이다. AI로 생성된 stack.py 과제(test_stack.py 자동 채점 포함)를 학생이 Copilot·ChatGPT 등 AI로 해결하면, <b>교수자−AI−학생−AI의 이중 자동화 루프</b>가 형성된다. 자동 채점은 이 루프를 차단하지 못한다. 전 교수의 발표에는 이 문제에 대한 명시적 언급이 없다. AI 생성 과제를 운영하는 교수자는 ① AI 활용 허용 범위, ② 학생 제출물 출처 표기 기준, ③ 채점 기준의 AI 친화성 여부를 과제 지시문에 사전 명시해야 한다.</p>
+    <p class="src"><span class="bdg o">[CTL 검토]</span>DGIST CTL 자체 검토 의견 · 참고: UNESCO (2023). ChatGPT and Artificial Intelligence in Higher Education: Quick Start Guide. UNESCO.</p>
+  </div>
+
+</div>
+</div>
+
+<div class="footer">
+  <b>DGIST CTL AI 활용 교수법 트렌드 리포트 · Vol. 1, No. 2 (2026년 5월)</b><br>
+  문의: 교수학습센터 (<a href="mailto:ctl@dgist.ac.kr">ctl@dgist.ac.kr</a>) | 주제: AI 파이프라인으로 수업자료를 자동 생성한다<br>
+  참고: 전민석(DGIST PLX Lab) · GitHub · DGIST DNA(학생신문)<br><br>
+  본 리포트의 내용은 원출처 저자의 견해이며 DGIST CTL의 공식 입장과 다를 수 있습니다.<br>인용 시 원출처를 명기하십시오.<br><br>
+  <a href="../">← 전체 호 보기</a>
+</div>
+
+
+<script>
+(function () {
+  var ISSUES = [
+    [1, 'Vol. 1, No. 1 (2026년 4월)', '글로벌 대학이 지금 하고 있는 것들'],
+    [2, 'Vol. 1, No. 2 (2026년 5월)', 'AI 파이프라인으로 수업자료를 자동 생성한다'],
+    [3, 'Vol. 1, No. 3 (2026년 6월)', 'AI 튜터를 어떻게 설계했나 — Harvard PS2 Pal 해부'],
+    [4, 'Vol. 1, No. 4 (2026년 7월)', 'AI 시대의 평가 혁신 — AI 탐지에서 학습증거 설계로'],
+    [5, 'Vol. 1, No. 5 (2026년 9월)', 'AI 튜터를 켠 학기 — 무엇이 배움으로 남는가'],
+    [6, 'Vol. 1, No. 6 (2026년 10월)', '질문하는 힘을 평가한다는 것 — 선발이 아니라 성장의 평가로'],
+    [7, 'Vol. 1, No. 7 (2026년 12월)', '설계 문서마저 에이전트가 썼다 — 결과물 대신 무엇을 채점할까']
+  ];
+  var vol = parseInt(document.body.getAttribute('data-vol'), 10);
+  var cur = ISSUES.filter(function (i) { return i[0] === vol; })[0];
+  var article = document.querySelector('.article');
+  if (!article || !cur) return;
+
+  // 1) 레일 내비 = 기존 칩 내비 복제 + 활성 표시
+  var toc = document.querySelector('.toc');
+  var nav = document.getElementById('railnav');
+  var links = [];
+  if (toc && nav) {
+    toc.querySelectorAll('a').forEach(function (a) {
+      var b = document.createElement('a');
+      b.href = a.getAttribute('href'); b.textContent = a.textContent;
+      nav.appendChild(b); links.push(b);
+    });
+    var targets = links.map(function (l) { return document.querySelector(l.getAttribute('href')); }).filter(Boolean);
+    function setActive() {
+      var y = window.scrollY + 120, idx = 0;
+      targets.forEach(function (t, i) { if (t.offsetTop <= y) idx = i; });
+      links.forEach(function (l, i) { l.classList.toggle('on', i === idx); });
+    }
+    window.addEventListener('scroll', setActive, { passive: true }); setActive();
+  }
+
+  // 2) 인용문
+  var h1 = document.querySelector('.hero h1');
+  var title = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : document.title;
+  var year = (cur[1].match(/(\d{4})/) || [,''])[1];
+  var no = cur[1].match(/No\. (\d)/)[1];
+  var cite = 'DGIST 교수학습센터. (' + year + '). ' + title + '. AI 활용 교수법 트렌드 리포트, 1(' + no + '). ' + location.origin + location.pathname;
+  var ct = document.getElementById('citetext'); if (ct) ct.textContent = cite;
+  var cb = document.getElementById('copycite');
+  if (cb) cb.addEventListener('click', function () {
+    var done = function () { cb.textContent = '복사됨'; setTimeout(function () { cb.textContent = '인용문 복사'; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(cite).then(done);
+    else { var ta = document.createElement('textarea'); ta.value = cite; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+  });
+
+  // 3) 말미: 참고문헌(본문 출처 링크 수집) · 다른 호 · 구독
+  var end = document.createElement('div'); end.className = 'endmatter';
+  var seen = {}, refs = [];
+  article.querySelectorAll('.src a[href], .lensbox a[href], p.body a[href], ul.arrows a[href]').forEach(function (a) {
+    var h = a.getAttribute('href'); if (!/^https?:/.test(h) || seen[h]) return;
+    seen[h] = 1; refs.push([a.textContent.replace(/\s+/g, ' ').trim(), h]);
+  });
+  if (refs.length) {
+    var hd = document.createElement('div'); hd.className = 'sechead'; hd.id = 'refs'; hd.textContent = '참고문헌 · References (' + refs.length + ')';
+    var ol = document.createElement('ol'); ol.className = 'refs';
+    refs.forEach(function (r) {
+      var li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('small');
+      a.href = r[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r[0];
+      var host = r[1].replace(/^https?:\/\//, '').split('/')[0].replace(/^www\./, '');
+      s.textContent = host;
+      li.appendChild(a); li.appendChild(s); ol.appendChild(li);
+    });
+    end.appendChild(hd); end.appendChild(ol);
+  }
+  var hd2 = document.createElement('div'); hd2.className = 'sechead'; hd2.textContent = '다른 호 읽기';
+  var grid = document.createElement('div'); grid.className = 'issues';
+  ISSUES.filter(function (i) { return i[0] !== vol; }).reverse().forEach(function (i) {
+    var a = document.createElement('a'); a.href = '../vol' + i[0] + '/';
+    a.innerHTML = '<div class="v">' + i[1] + '</div><div class="t"></div>';
+    a.querySelector('.t').textContent = i[2]; grid.appendChild(a);
+  });
+  end.appendChild(hd2); end.appendChild(grid);
+  article.appendChild(end);
+  if (nav && refs.length) { var b = document.createElement('a'); b.href = '#refs'; b.textContent = '참고문헌'; nav.appendChild(b); }
+})();
+</script>
+</body>
+</html>
