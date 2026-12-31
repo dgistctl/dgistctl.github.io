@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI in Teaching: Where Do We Stand? — Twelve Trends for January 2027 (Vol. 2, No. 1 · Issue 8)</title>
+<meta name="description" content="Learning effects, assessment, tools, rules and people — twelve months of material, with the state of the evidence">
+<link rel="canonical" href="https://dgistctl.github.io/trend/en/vol8/">
+<link rel="alternate" hreflang="ko" href="https://dgistctl.github.io/trend/vol8/">
+<link rel="alternate" hreflang="en" href="https://dgistctl.github.io/trend/en/vol8/">
+<meta property="og:title" content="AI in Teaching: Where Do We Stand? — Twelve Trends for January 2027">
+<meta property="og:description" content="Learning effects, assessment, tools, rules and people — twelve months of material, with the state of the evidence">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #ffffff; --page: #fafbfc; --ink: #1a1a2e; --sub: #4a5568; --muted: #718096;
+    --accent: #002D72; --accent2: #1a4a9b; --accent-soft: #D8E4F4; --line: #dfe5ee;
+    --warn: #7d4e00; --warn-bg: #fff3cd;
+    --good: #2d6a4f; --good-bg: #d8f3dc;
+    --serif: "Noto Serif KR", "Batang", "Nanum Myeongjo", serif;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+    background: var(--page); color: var(--ink); word-break: normal;
+    line-height: 1.85;
+  }
+
+  /* 상단 마스트헤드 */
+  .masthead {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead .inner {
+    max-width: 900px; margin: 0 auto; padding: 10px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .masthead .brand { font-size: 12.5px; font-weight: 800; color: var(--accent); letter-spacing: 1px; }
+  .masthead .brand small { font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 8px; }
+
+  /* 저널 기사 헤더 */
+  .jband { background: var(--accent); height: 6px; }
+  .hero { background: var(--bg); border-bottom: 1px solid var(--line); }
+  .hero .inner { max-width: 760px; margin: 0 auto; padding: 48px 20px 36px; }
+  .hero .arttype {
+    display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 2px;
+    color: var(--accent2); border: 1px solid var(--accent2); border-radius: 3px;
+    padding: 3px 10px; margin-bottom: 18px; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(26px, 4.6vw, 42px); font-weight: 900;
+    line-height: 1.42; margin-bottom: 16px; color: var(--ink);
+  }
+  .hero .lede { font-size: clamp(14px, 1.8vw, 17px); line-height: 1.8; color: var(--sub); max-width: 640px; }
+  .hero .meta {
+    margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line);
+    font-size: 12.5px; color: var(--muted); line-height: 1.9;
+  }
+  .hero .meta b { color: var(--accent); }
+
+  /* 본문 컨테이너 */
+  .paper { background: var(--bg); }
+  .article { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  /* 인페이지 내비 */
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 10px;
+  }
+  .toc a {
+    font-size: 12.5px; font-weight: 700; color: var(--accent2);
+    background: var(--accent-soft); border-radius: 999px; padding: 6px 13px; text-decoration: none;
+  }
+
+  .policy {
+    background: #fafafa; border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 18px; font-size: 12.5px; color: var(--sub); line-height: 1.9; margin: 28px 0;
+  }
+  .policy b { color: var(--accent); }
+
+  /* 섹션 구분자 */
+  .sechead {
+    font-family: var(--serif);
+    margin: 64px 0 8px; padding-bottom: 10px; border-bottom: 2px solid var(--accent);
+    font-size: 15px; font-weight: 700; color: var(--accent);
+    letter-spacing: 1px;
+  }
+
+  /* 30초 요약 */
+  .summary { counter-reset: sm; margin: 20px 0 8px; }
+  .summary .itm {
+    display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #eef1f6;
+    font-size: 15px; line-height: 1.8;
+  }
+  .summary .itm::before {
+    counter-increment: sm; content: counter(sm);
+    flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 13px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; margin-top: 4px;
+  }
+  .summary b { color: var(--accent); }
+
+  /* 아이템 기사 */
+  .item { margin: 44px 0 0; }
+  .item .no {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--accent); color: #fff; font-size: 18px; font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .item h2 { font-family: var(--serif); font-size: clamp(19px, 2.8vw, 25px); font-weight: 700; line-height: 1.5; margin-bottom: 14px; }
+  .hanmadi {
+    border-left: 4px solid var(--accent); background: #f6f9fe;
+    padding: 13px 18px; border-radius: 0 10px 10px 0;
+    font-size: 15px; font-weight: 700; color: var(--accent); line-height: 1.7; margin-bottom: 18px;
+  }
+  .hanmadi::before { content: "In one line"; display: block; font-size: 10.5px; letter-spacing: 2px; opacity: 0.65; margin-bottom: 4px; text-transform: uppercase; }
+  .item p.body { font-size: 15.5px; margin-bottom: 16px; }
+  .item p.body b, ul.arrows b { color: var(--accent); }
+
+  ul.arrows { list-style: none; margin: 0 0 16px; }
+  ul.arrows li {
+    font-size: 14.5px; line-height: 1.8; padding: 10px 0 10px 26px;
+    position: relative; border-bottom: 1px solid #f0f3f8;
+  }
+  ul.arrows li:last-child { border-bottom: none; }
+  ul.arrows li::before { content: "►"; position: absolute; left: 2px; top: 12px; color: var(--accent2); font-size: 10px; }
+
+  .caveat {
+    background: #fbfaf3; border: 1px solid #e8e4c9; border-radius: 10px;
+    padding: 12px 17px; font-size: 13.5px; color: var(--warn); line-height: 1.75; margin-bottom: 14px;
+  }
+  .caveat b { font-weight: 800; }
+
+  .src a, .lensbox a, p.body a, ul.arrows a { color: var(--accent2); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+  .src a:hover, .lensbox a:hover { text-decoration-style: solid; }
+  .src { font-size: 12px; color: var(--muted); line-height: 1.75; padding-top: 4px; }
+  .bdg {
+    display: inline-block; padding: 1px 6px; border-radius: 3px;
+    font-size: 10px; font-weight: 700; margin-right: 4px; vertical-align: 1px;
+  }
+  .bdg.r { background: var(--good-bg); color: var(--good); }
+  .bdg.p { background: #fff3cd; color: var(--warn); }
+  .bdg.x { background: #fde8e8; color: #b03030; }
+  .bdg.o { background: #f1f5f9; color: #4a5568; }
+
+  table.box { border-collapse: collapse; width: 100%; margin: 18px 0 14px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  table.box th { background: var(--accent); color: #fff; font-size: 13.5px; padding: 11px 15px; text-align: center; }
+  table.box td { border-top: 1px solid var(--line); font-size: 13.5px; padding: 11px 15px; line-height: 1.75; vertical-align: middle;  text-align: center; }
+  table.box td:first-child { font-weight: 800; color: var(--accent); white-space: nowrap; }
+  table.box td small { color: var(--sub); display: block; margin-top: 6px; }
+  .tablewrap { overflow-x: auto; }
+
+  .lensbox {
+    background: #f8fafd; border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 12px; padding: 22px 26px; margin: 20px 0;
+  }
+  .lensbox h3 { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+  .lensbox p { font-size: 14.5px; line-height: 1.9; margin-bottom: 12px; }
+  .lensbox p:last-child { margin-bottom: 0; }
+  .lensbox b { color: var(--accent); }
+
+  .footer {
+    background: var(--accent); color: rgba(255,255,255,0.85);
+    padding: 40px 20px 48px; text-align: center; font-size: 12.5px; line-height: 2;
+  }
+  .footer b { color: #fff; }
+  .footer a { color: #cfe0f7; }
+
+  .totop {
+    position: fixed; right: 22px; bottom: 22px; z-index: 60;
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 18px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; box-shadow: 0 4px 14px rgba(0,45,114,0.3);
+  }
+
+  @media (max-width: 640px) {
+    .hero .inner { padding: 52px 18px 44px; }
+    .article { padding: 32px 16px 64px; }
+  }
+</style>
+
+<style id="design-upgrade">
+  /* ===== 디자인 업그레이드 (2026-08-28) — 6개 글로벌 대학 발행물 비교 근거 ===== */
+  :root { --rail: 250px; --col: 720px; --gap: 56px; --ink2: #2b3446; --fog: #f5f7fa; --rule: #d9dee7; }
+  body { line-height: 1.78; }
+
+  /* 마스트헤드: 얇게(THE 56px·Columbia 66px 수준), 아카이브 경로 */
+  .masthead .inner { padding: 9px 20px; max-width: calc(var(--col) + var(--rail) + var(--gap) + 40px); }
+  .masthead .brand { font-size: 12px; letter-spacing: 1.5px; }
+  .masthead .brand small { display: none; }
+  .masthead .crumb { font-size: 12px; color: var(--muted); }
+  .masthead .crumb a { color: var(--accent2); text-decoration: none; font-weight: 700; }
+  .masthead .crumb a:hover { text-decoration: underline; }
+  .masthead .crumb span::before { content: "›"; margin: 0 7px; color: var(--rule); }
+
+  /* 기사 헤더 */
+  .hero .inner { max-width: calc(var(--col) + var(--rail) + var(--gap) + 40px); padding: 44px 20px 30px; }
+  .hero h1 { max-width: 820px; letter-spacing: -0.2px; }
+  .hero .lede { max-width: 680px; font-size: 16px; }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 12.5px; }
+  .hero .meta b { font-weight: 700; }
+
+  /* 2단 그리드: 본문 + 우측 레일 */
+  .paper .article {
+    display: grid; grid-template-columns: minmax(0, var(--col)) var(--rail);
+    column-gap: var(--gap); max-width: calc(var(--col) + var(--rail) + var(--gap) + 40px);
+    padding: 36px 20px 72px;
+  }
+  .paper .article > * { grid-column: 1; min-width: 0; }
+  .paper .article > .rail { grid-column: 2; grid-row: 1 / span 600; align-self: start; position: sticky; top: 58px; }
+  .paper .article > .toc { display: none; }
+
+  .rail { font-size: 12.5px; color: var(--sub); }
+  .rail .rlabel { font-size: 10.5px; letter-spacing: 2px; font-weight: 800; color: var(--accent); margin-bottom: 10px; }
+  .rail nav a {
+    display: block; padding: 6px 0 6px 12px; border-left: 2px solid var(--rule);
+    color: var(--sub); text-decoration: none; line-height: 1.45;
+  }
+  .rail nav a:hover { color: var(--accent); }
+  .rail nav a.on { border-left-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .rail .rbox { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--rule); }
+  .rail .legend .bdg { margin-right: 6px; }
+  .rail .legend div { margin: 5px 0; line-height: 1.5; }
+  .rail .cite { font-size: 12px; line-height: 1.6; color: var(--ink2); word-break: normal; }
+  .rail button.copy {
+    margin-top: 8px; font: inherit; font-size: 12px; font-weight: 700; color: var(--accent);
+    background: var(--fog); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 12px; cursor: pointer;
+  }
+  .rail button.copy:hover { background: var(--accent-soft); }
+  .rail button.copy:focus-visible, .rail nav a:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+
+  /* 본문 타이포 */
+  .item p.body { font-size: 16px; line-height: 1.8; }
+  ul.arrows li { font-size: 15px; line-height: 1.78; }
+  .lensbox p { font-size: 15px; line-height: 1.82; }
+  .summary .itm { font-size: 15.5px; line-height: 1.75; }
+  .hanmadi { font-size: 15.5px; }
+
+  /* 시그니처: 여백에 걸린 명조 장부 숫자 */
+  .item { position: relative; }
+  .item .no {
+    position: absolute; left: -76px; top: -6px; width: 60px; height: auto;
+    background: none; color: var(--accent); font-family: var(--serif);
+    font-size: 44px; font-weight: 900; line-height: 1; text-align: right; letter-spacing: -1px;
+  }
+  .sechead { font-size: 14px; letter-spacing: 1.5px; }
+
+  /* 말미(참고문헌·다른 호·구독) */
+  .endmatter { margin-top: 64px; }
+  .endmatter .sechead { margin-top: 44px; }
+  ol.refs { padding-left: 0; list-style: none; counter-reset: ref; }
+  ol.refs li {
+    position: relative; padding: 9px 0 9px 36px; border-bottom: 1px solid #f0f3f8;
+    font-size: 13.5px; line-height: 1.65; color: var(--ink2);
+  }
+  ol.refs li::before {
+    counter-increment: ref; content: counter(ref);
+    position: absolute; left: 0; top: 10px; font-family: var(--serif); font-weight: 700; color: var(--accent);
+  }
+  ol.refs li a { color: var(--accent2); text-decoration: underline dotted; text-underline-offset: 3px; }
+  ol.refs li small { color: var(--muted); margin-left: 6px; }
+  .issues { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .issues a {
+    display: block; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 10px;
+    text-decoration: none; color: var(--ink); background: #fff;
+  }
+  .issues a:hover { border-color: var(--accent2); }
+  .issues .v { font-size: 11px; color: var(--accent2); font-weight: 700; letter-spacing: 0.5px; }
+  .issues .t { font-family: var(--serif); font-size: 14.5px; font-weight: 700; line-height: 1.5; margin-top: 3px; }
+  .subscribe {
+    margin-top: 20px; padding: 18px 22px; background: var(--fog); border: 1px solid var(--rule); border-radius: 10px;
+    font-size: 14px; line-height: 1.7; color: var(--ink2);
+  }
+  .subscribe b { color: var(--accent); }
+  .subscribe a { color: var(--accent2); font-weight: 700; }
+  .totop { display: none; }
+
+  /* 좁은 화면: 레일 접고 칩 내비 sticky */
+  @media (max-width: 1079px) {
+    .paper .article { display: block; max-width: 780px; }
+    .paper .article > .rail { display: none; }
+    .paper .article > .toc { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; position: sticky; top: 44px; z-index: 40; background: rgba(255,255,255,0.97); padding: 8px 0; margin: 0 0 8px; border-bottom: 1px solid var(--rule); }
+    .paper .article > .toc::-webkit-scrollbar { display: none; }
+    .paper .article > .toc a { white-space: nowrap; flex: 0 0 auto; }
+    .item .no { position: static; font-size: 30px; text-align: left; width: auto; margin-bottom: 8px; display: block; }
+  }
+  @media (max-width: 640px) {
+    .issues { grid-template-columns: 1fr; }
+    .hero .meta { gap: 4px 14px; }
+    .masthead .brand { white-space: nowrap; font-size: 11px; letter-spacing: 1px; }
+    .masthead .crumb span { display: none; }
+  }
+
+  /* 인쇄: 내비·레일·CTA 숨기고 링크 URL 노출 */
+  @media print {
+    .masthead, .rail, .toc, .subscribe, .issues, .totop { display: none !important; }
+    body { background: #fff; color: #000; line-height: 1.6; }
+    .paper .article { display: block; max-width: none; padding: 0; }
+    .jband { display: none; }
+    .hero { border: 0; }
+    .footer { background: none; color: #333; padding: 12px 0; }
+    .src a::after, ol.refs a::after { content: " (" attr(href) ")"; font-size: 11px; color: #555; }
+    .item, .lensbox, .caveat, table.box { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+
+<style id="vol6-extra">
+  /* 6호 추가: 배지 2종([기관보고서]·[언론]) · 출발점 박스 · 실전 박스 표 왼쪽 정렬·모바일 쌓기 */
+  .rail .cite { overflow-wrap: anywhere; }  /* 인용문 속 긴 URL이 레일 밖으로 넘쳐 가로 스크롤을 만들던 문제 */
+  .bdg.i { background: #dbeafe; color: #1a4a9b; }
+  .bdg.n { background: #f1f5f9; color: #4a5568; }
+  .trigger {
+    background: #fffbf0; border: 1px solid #eadfc2; border-left: 5px solid #b8860b;
+    border-radius: 12px; padding: 20px 24px; margin: 30px 0 8px;
+  }
+  .trigger h3 { font-family: var(--serif); font-size: 16.5px; font-weight: 700; color: var(--warn); margin-bottom: 10px; }
+  .trigger > p:not(.src) { font-size: 15px; line-height: 1.85; margin-bottom: 12px; }
+  .trigger b { color: var(--warn); }
+  .trigger .src a { color: var(--accent2); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+  .item em, .lensbox em, .summary em, .trigger em, .caveat em { font-style: normal; text-decoration: underline; text-decoration-color: #9fb8dc; text-underline-offset: 3px; }
+  table.box.practical td { vertical-align: top; }
+  table.box.practical td:nth-child(2) { text-align: left; }
+  table.box.practical td:first-child { white-space: normal; min-width: 6.5em; }
+  @media (max-width: 640px) {
+    table.box.practical, table.box.practical tbody, table.box.practical tr, table.box.practical td { display: block; width: 100%; }
+    table.box.practical tr:first-child { display: none; }
+    table.box.practical tr + tr { border-top: 2px solid var(--accent); }
+    table.box.practical td { text-align: left; border-top: 1px solid var(--line); }
+    table.box.practical td:first-child { background: var(--fog); }
+    table.box.practical td:nth-child(3)::before { content: "Criterion — "; font-weight: 800; color: var(--accent); }
+    .trigger { padding: 16px 16px; }
+  }
+  @media print { .trigger { break-inside: avoid; } }
+</style>
+
+
+<style id="vol8-extra">
+  /* 8호: 주색 #012169(이 페이지만) · 근거 각주 · 용어 · 2단 대비 · 카드 · 규칙 목록 · 강제 상자 · 축소 상자 */
+  html:root { --accent: #012169; --muted: #5a6478; }  /* html:root = 뒤에 오는 journal.css 의 :root 보다 우선 */  /* --muted: 공통 #718096(3.95:1) → 이 페이지만 약 5.9:1 */
+  .nw { white-space: nowrap; }
+  .jband { background: #012169; }
+  sup.fn { font-size: 11px; line-height: 1; margin-left: 1px; }
+  sup.fn a { color: var(--accent2); text-decoration: none; font-weight: 700; }
+  p.basis { font-size: 12.5px; line-height: 1.65; color: #4a5568; margin: 6px 0 0; scroll-margin-top: 80px; }
+  p.basis b { color: var(--accent); }
+  p.subtitle { font-size: 14px; color: #4a5568; margin: -4px 0 12px; line-height: 1.65; }
+  .glossary { margin: 18px 0 6px; padding: 14px 18px; border: 1px solid var(--rule); border-radius: 10px; background: #fff; }
+  .glossary h3 { font-size: 13px; letter-spacing: 1px; color: var(--accent); margin-bottom: 6px; }
+  .glossary dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 14px; line-height: 1.6; }
+  .glossary dt { font-weight: 700; color: var(--accent); }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 6px; }
+  .compare .col { border: 1px solid #c9d6ea; border-top: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; background: #fff; }
+  .compare .col h4 { font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+  .compare ul { list-style: none; padding: 0; font-size: 14px; line-height: 1.65; }
+  .compare li::before { content: "· "; color: var(--accent2); }
+  .compare-cap { font-weight: 700; color: var(--accent); margin-top: 14px; font-size: 14.5px; }
+  .compare-foot { font-size: 13px; color: #4a5568; margin-bottom: 10px; }
+  table.card { width: 100%; border-collapse: collapse; margin: 10px 0; border: 1px solid #c9d6ea; font-size: 14.5px; }
+  table.card th[scope=col] { background: #e9eef6; color: var(--accent); text-align: left; padding: 7px 10px; }
+  table.card th[scope=row] { width: 9.5em; color: var(--accent); text-align: left; vertical-align: top; padding: 6px 10px; border-top: 1px solid #d8e4f4; white-space: nowrap; }
+  table.card td { padding: 6px 10px; border-top: 1px solid #d8e4f4; line-height: 1.65; }
+  .pbox { background: #f0f6ff; border: 1px solid #d8e4f4; border-radius: 12px; padding: 18px 20px; }
+  .pbox h3 { font-size: 15.5px; color: var(--accent); margin: 16px 0 8px; }
+  .pbox p.lead, .pbox p.note { font-size: 14.5px; line-height: 1.75; margin: 6px 0; }
+  table.opts { width: 100%; border-collapse: collapse; background: #fff; font-size: 14.5px; }
+  table.opts th[scope=row] { width: 8.5em; text-align: left; vertical-align: top; color: var(--accent); padding: 8px 10px; border: 1px solid #d8e4f4; }
+  table.opts td { padding: 8px 12px; border: 1px solid #d8e4f4; line-height: 1.7; }
+  ol.rules { background: #fff; border: 1px solid #9fb8dc; border-radius: 8px; padding: 10px 14px 10px 40px; font-size: 14.5px; line-height: 1.65; }
+  ol.rules li { padding: 4px 0; border-bottom: 1px solid #eef2f8; }
+  ol.rules li:last-child { border-bottom: 0; }
+  ol.rules li small { display: block; color: #4a5568; font-size: 13px; }
+  .pbox p.clauses { font-size: 12.5px; color: #5a6578; margin: 4px 0 10px; padding-top: 4px; border-top: 1px dashed #d8e4f4; }
+  .enforce { background: #fff; border: 1px solid #9fb8dc; border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 14px; font-size: 14.5px; line-height: 1.75; margin: 10px 0; }
+  .item.minibox { background: #f7f8fa; border: 1px solid #dde3ec; border-left: 4px solid var(--accent); border-radius: 10px; padding: 16px 18px; }
+  .item.minibox h2 { font-size: 18px; }
+  .item.minibox p.body { font-size: 15px; }
+  .contact { margin: 26px 0 0; padding-top: 14px; border-top: 2px solid var(--accent); font-size: 15px; }
+  .contact a { color: var(--accent2); }
+  .policy-bottom { margin-top: 18px; }
+  /* v1.9 */
+  .hero p.sub { font-size: 16px; color: #3b4a66; margin: -4px 0 10px; font-weight: 600; }
+  p.gnote { font-size: 13px; color: #4a5568; background: #f7f8fa; border: 1px solid #dde3ec; border-radius: 8px; padding: 8px 12px; margin: 0 0 14px; line-height: 1.65; }
+  .guide { margin: 18px 0 8px; padding: 14px 16px; border: 2px solid var(--accent); border-radius: 12px; background: #fff; scroll-margin-top: 72px; }
+  .guide h3 { font-size: 16px; color: var(--accent); margin-bottom: 8px; }
+  table.gtab { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  table.gtab th[scope=col] { background: #e9eef6; color: var(--accent); text-align: left; padding: 7px 9px; border: 1px solid #c9d6ea; }
+  table.gtab td { padding: 8px 9px; border: 1px solid #d8e4f4; line-height: 1.6; vertical-align: top; }
+  table.gtab td a.ty { font-weight: 700; }
+  table.gtab small { display: block; color: #4a5568; font-size: 12.5px; }
+  .guide p.gfoot { font-size: 13.5px; color: #333; margin: 8px 0 0; line-height: 1.7; }
+  .jump { font-size: 14px; margin: 10px 0 0; line-height: 1.9; }
+  .jump b { color: var(--accent); margin-right: 6px; }
+  .glossary h3 small { font-weight: 400; color: #4a5568; letter-spacing: 0; }
+  .endnotes p.basis { border-top: 1px solid #eef2f8; padding-top: 6px; }
+  @media (max-width: 640px) {
+    .compare { grid-template-columns: 1fr; }
+    .glossary dl { grid-template-columns: 1fr; }
+    .glossary dd { margin-bottom: 6px; }
+    table.opts th[scope=row] { width: 6.5em; }
+    table.card th[scope=row] { width: 7.5em; white-space: normal; }
+  }
+
+  table.gtab td.no { text-align: center; font-weight: 700; color: var(--accent); width: 2.6em; }
+  table.gtab td.stt { white-space: nowrap; }
+  .item { scroll-margin-top: 72px; }
+  p.do { background: #f0f6ff; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 0 8px 8px 0; }
+  .pbox .tablewrap + p.note { margin-top: 8px; }
+  /* v1.2 첫 화면 간격·링크 색·과목별 길잡이 */
+  .toc + .sechead { margin-top: 28px; } .sechead + .item { margin-top: 24px; } .sechead + .summary { margin-top: -12px; }
+  .guide a, .pbox a, .summary a, .fig a, .endnotes a { color: var(--accent2); text-decoration: underline; text-decoration-color: #9fb3d6; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .guide a:hover, .pbox a:hover, .summary a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  table.gtab th[scope=row] { background: #f5f7fb; color: var(--accent); text-align: left; vertical-align: top; padding: 8px 9px; border: 1px solid #d8e4f4; font-weight: 700; line-height: 1.6; }
+  sup.fn a { padding: 4px 1px; }
+  :target { scroll-margin-top: 80px; } .basis:target, .item:target > h2, h3:target { background: #fff6d6; }
+  .basis a.back { margin-left: 6px; font-size: 12px; white-space: nowrap; }
+  .pbox h3 { scroll-margin-top: 80px; } .pbox h3 .ref { font-weight: 500; font-size: 13.5px; color: #4a5568; }
+  /* 그림 1 */
+  .fig { margin: 0 0 8px; padding: 18px 20px 16px; border: 1px solid var(--rule); border-radius: 10px; background: #fff; }
+  .fig figcaption { font-weight: 700; font-size: 16px; color: var(--ink); line-height: 1.55; }
+  .fig p.figsub { font-size: 13.5px; color: #4a5568; line-height: 1.65; margin: 2px 0 14px; }
+  .fig .fr { display: grid; grid-template-columns: 13.5em 1fr 9.8em; column-gap: 14px; align-items: center; min-height: 46px; border-top: 1px solid #edf0f5; }
+  .fig .fl { font-size: 14px; line-height: 1.45; color: var(--ink); } .fig .fl small { display: block; font-size: 12.5px; color: #4a5568; }
+  .fig .fv { font-size: 13.5px; line-height: 1.45; color: var(--ink); font-variant-numeric: tabular-nums; } .fig .fv small { display: block; font-size: 12.5px; color: #4a5568; }
+  .fig .fp { position: relative; align-self: stretch; min-height: 34px; }
+  .fig .fp i { position: absolute; top: 0; bottom: 0; width: 1px; background: #edf0f5; } .fig .fp i.z { background: #7b8597; }
+  .fig .fp u { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--accent2); }
+  .fig .fp b { position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 0 2px #fff; }
+  .fig .fax { min-height: 0; } .fig .fax .fp { min-height: 40px; }
+  .fig .fax span { position: absolute; top: 3px; transform: translateX(-50%); font-size: 12px; color: #4a5568; white-space: nowrap; }
+  .fig .fax em { position: absolute; top: 21px; font-style: normal; font-size: 12px; color: #4a5568; white-space: nowrap; text-decoration: none; }
+  .fig .fax em.l { right: calc(50% + 8px); } .fig .fax em.r { left: calc(50% + 8px); }
+  .fig p.fignote { font-size: 13px; color: #4a5568; line-height: 1.7; margin: 6px 0 0; }
+  /* v1.4 갈래마다 결론·할 일·한계 한 줄을 먼저, 근거는 펼쳐 보기 */
+  .item p.keylimit { font-size: 14.5px; line-height: 1.7; color: #5a4a1f; margin: 10px 0 0; } .item p.keylimit b { background: none; color: #6b5314; }
+  details.more { margin: 14px 0 0; border-top: 1px solid var(--rule); }
+  details.more > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14.5px; font-weight: 700; color: var(--accent2); }
+  details.more > summary::-webkit-details-marker { display: none; }
+  details.more > summary::before { content: "+"; display: inline-block; width: 20px; height: 20px; line-height: 18px; text-align: center; border: 1px solid #b9c6db; border-radius: 50%; font-weight: 700; }
+  details.more[open] > summary::before { content: "−"; }
+  details.more > summary small { font-weight: 500; font-size: 13px; color: #4a5568; } details.more > summary:hover { color: var(--accent); }
+  details.more[open] { padding-bottom: 6px; } details.more .endnotes { margin-top: 6px; }
+  .openall { display: flex; justify-content: flex-end; margin: 0 0 10px; }
+  /* 문장 복사 */
+  button.cp { font: inherit; font-size: 12.5px; font-weight: 700; color: var(--accent2); background: #fff; border: 1px solid #b9c6db; border-radius: 5px; padding: 3px 10px; min-height: 28px; margin-top: 6px; cursor: pointer; }
+  .saybox { background: #fff; border: 1px solid #cdd8ea; border-radius: 6px; padding: 10px 12px; margin: 6px 0 12px; font-size: 14px; line-height: 1.8; }
+  button.cp:hover { border-color: var(--accent); color: var(--accent); }
+  ol.refs li .bdg { margin-right: 6px; } .bdg { font-size: 12px; } ol.refs li small, ol.refs li small a { font-size: 12.5px; } .article .rail .rlabel { font-size: 12px; } .rail .legend { font-size: 12.5px; }
+  .rail .legend > div { line-height: 1.6; }
+  @media (max-width: 640px) {
+    table.gtab td, table.gtab th[scope=col] { padding: 6px; font-size: 14px; } table.gtab td.stt { white-space: normal; }
+    table.stack, table.stack tbody { display: block; } table.stack tr { display: grid; border-top: 1px solid #c9d6ea; padding: 10px 0; }
+    table.stack tr.hd { display: none; } table.stack td, table.stack th[scope=row] { border: 0; padding: 0; font-size: 15px; background: none; }
+    table.stack.t12 tr { grid-template-columns: 2em 1fr auto; column-gap: 6px; } table.stack.t12 td.no { text-align: left; }
+    table.stack.t12 td.stt { font-size: 12.5px; color: #4a5568; padding-top: 3px; } table.stack.t12 td:last-child { grid-column: 2 / 4; font-size: 14.5px; }
+    table.stack.ex { width: auto; padding: 0 12px; border: 1px solid #d8e4f4; } table.stack.ex tr:first-child, table.stack.ex tr.hd + tr { border-top: 0; }
+    table.stack.ex tr { grid-template-columns: auto 1fr; column-gap: 8px; } table.stack.ex td:first-child { font-weight: 700; color: var(--accent); }
+    table.stack.ex td:nth-child(2) { color: #4a5568; } table.stack.ex td:nth-child(2)::before { content: "— "; } table.stack.ex td:last-child { grid-column: 1 / 3; margin-top: 4px; }
+    .guide { padding: 14px 14px; } .pbox { padding: 14px 14px; }
+    .fig { padding: 14px 14px; } .fig .fr { grid-template-columns: 1fr auto; row-gap: 2px; padding: 8px 0 4px; }
+    .fig .fv { text-align: right; } .fig .fp { grid-column: 1 / 3; grid-row: 2; min-height: 24px; } .fig .fax .fl, .fig .fax .fv { display: none; } .fig .fax span:first-child { transform: none; } .fig .fax span:nth-of-type(5) { transform: translateX(-100%); }
+  }
+  @media (max-width: 1079px) { .item, .item h2, .pbox h3, .guide, .sechead, p.basis, :target, sup.fn { scroll-margin-top: 128px !important; } }
+  .fig .fp u.d { background: repeating-linear-gradient(90deg, var(--accent2) 0 5px, transparent 5px 9px); }
+  @media (max-width: 360px) { .masthead .brand { white-space: normal !important; } }
+  sup.fn { scroll-margin-top: 90px; }
+  @media print { .item p.body b, .summary b, ul.arrows b { background: none !important; } .item, .guide, .lensbox, .endnotes, .pbox { break-inside: auto !important; } .item { margin-top: 26px; } p.body, .src, .hanmadi { orphans: 3; widows: 3; } .hanmadi { break-inside: avoid; } .hanmadi, .subtitle, .item .no, .item h2, .pbox h3 { break-after: avoid; } .item .no { display: block; } body { line-height: 1.65; } .item p.body { font-size: 14px; margin-bottom: 10px; } .issues, .endmatter { display: none; } }
+  @media print { button.cp, .basis a.back, .totop { display: none !important; } .fig, .caveat, p.do, .guide tr, .pbox tr { break-inside: avoid; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+<!-- journal-layer -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../../assets/journal.css">
+<script src="../../assets/journal.js" defer></script>
+<!-- /journal-layer -->
+</head>
+<body data-vol="8">
+
+<div class="masthead">
+  <div class="inner">
+    <div class="brand">DGIST CTL · AI in Teaching Trend Report</div>
+    <div class="crumb"><a href="../">Archive</a><span>Vol. 2, No. 1 (Jan. 2027) · Issue 8</span><a href="../../vol8/" style="margin-left:14px">한국어</a></div>
+  </div>
+</div>
+
+<div class="jband"></div>
+<div class="hero">
+  <div class="inner">
+    <div class="arttype">Report</div>
+    <h1>AI in Teaching: Where Do We Stand? — Twelve Trends for January 2027</h1>
+    <p class="sub">Learning effects, assessment, tools, rules and people — twelve months of material, with the state of the evidence</p>
+    <p class="lede">Instead of digging into one topic, this issue sorts the past year into twelve trends. For each one we set out what happened, how strong the evidence is, and what you could try in the new semester. Where the evidence conflicts, we say so.</p>
+    <div class="meta">
+      <b>AI in Teaching Trend Report</b> · Vol. 2, No. 1 (Jan. 2027) · Issue 8<br>
+      Published by DGIST Center for Teaching &amp; Learning (CTL) · Contact: ctl@dgist.ac.kr
+    </div>
+  </div>
+</div>
+
+<div class="paper">
+<div class="article">
+    <aside class="rail" aria-label="Article guide">
+      <div class="rlabel">In this article</div>
+      <nav id="railnav"></nav>
+      <div class="rbox">
+        <div class="rlabel">Source types</div>
+        <div class="legend">
+          <div><span class="bdg r">[Research]</span>Peer-reviewed research</div>
+          <div><span class="bdg p">[Preprint]</span>Not peer reviewed, or not confirmed</div>
+          <div><span class="bdg i">[Institutional Report]</span>Institutional document (not peer reviewed)</div>
+          <div><span class="bdg o">[Open Resource]</span>Published by a company or individual</div>
+          <div><span class="bdg n">[Press]</span>News reports &amp; contributed articles, for fact-checking</div>
+        </div>
+      </div>
+      <div class="rbox">
+        <div class="rlabel">Cite this article</div>
+        <div class="cite" id="citetext"></div>
+        <button class="copy" id="copycite" type="button">Copy citation</button>
+      </div>
+    </aside>
+
+
+    <div class="toc">
+    <a href="#start">The twelve trends</a>
+    <a href="#sec1">① Learning Effects (1–3)</a>
+    <a href="#sec2">② Assessment (4–6)</a>
+    <a href="#sec3">③ Tools and Rules (7–9)</a>
+    <a href="#sec4">④ Students and Faculty (10–12)</a>
+    <a href="#sec5">⑤ Five Checks for the New Semester</a>
+    <a href="#sec6">⑥ Editor’s Lens</a>
+    <a href="#refs">References</a>
+  </div>
+
+  <div class="sechead">30-Second Summary</div>
+  <div class="summary">
+    <div class="itm"><span><b>If you are short of time,</b> start with <a href="#check1">Check 1</a>. It has sentences you can paste into your syllabus to say how far students may use AI in each activity. Syllabi for Spring 2027 are due to be posted by Wednesday, January <span class="nw">27<sup class="fn" id="r1"><a href="#fn1">[1]</a></sup>,</span> so this is the part to use first. To pick a topic, use the <a href="#start">table</a> below this summary.</span></div>
+    <div class="itm"><span><b>Does adding AI raise grades? There is no one-line answer yet.</b> Two large randomized experiments released in fall 2026 disagree. In a 19-university trial, grades were higher where AI was used. In the University of Maryland trial, sections with an AI tutor scored lower than other sections of the same course (by about 4 points out of 100), but across the full sample the difference was not clear. Neither has been peer <span class="nw">reviewed<sup class="fn" id="r2"><a href="#fn2">[2]</a></sup><sup class="fn" id="r3"><a href="#fn3">[3]</a></sup><sup class="fn" id="r4"><a href="#fn4">[4]</a></sup>.</span></span></div>
+    <div class="itm"><span><b>The OECD suggests supervising or questioning students in some assessments rather than blocking AI in all of them.</b> The idea is to consider placing a few such assessments in each degree <span class="nw">program<sup class="fn" id="r5"><a href="#fn5">[5]</a></sup>.</span> Drafts and process records can also be produced by AI, so on their own they are weak <span class="nw">evidence<sup class="fn" id="r6"><a href="#fn6">[6]</a></sup>.</span></span></div>
+    <div class="itm"><span><b>Korean universities have started to move.</b> As the first step of an education reform, KAIST plans to have instructors state one of three modes of AI use for each class activity in the syllabus from Spring <span class="nw">2027<sup class="fn" id="r7"><a href="#fn7">[7]</a></sup>.</span> The Department of Computer Science and Engineering at Seoul National University published four-level guidelines for assignments in <span class="nw">October<sup class="fn" id="r8"><a href="#fn8">[8]</a></sup>.</span> The draft ethical principles released by the Ministry of Education on December 16 also ask instructors to tell students how far AI may be used in each <span class="nw">assignment<sup class="fn" id="r9"><a href="#fn9">[9]</a></sup>.</span></span></div>
+    <div class="itm"><span><b>Remote online exams have become a problem in Korea too.</b> After an online final in December, about 120 students in one general-education course at Korea University admitted using AI. Students also objected to how the checks were carried <span class="nw">out<sup class="fn" id="r10"><a href="#fn10">[10]</a></sup>.</span></span></div>
+    <p class="src">[Numbers] refer to the basis notes at the end of the page.</p>
+  </div>
+
+  <div class="guide" id="start">
+    <h3>The Twelve Trends at a Glance</h3>
+    <div class="tablewrap"><table class="gtab stack t12" role="table"><tr class="hd" role="row"><th scope="col" role="columnheader">No.</th><th scope="col" role="columnheader">Trend</th><th scope="col" role="columnheader">State of evidence</th><th scope="col" role="columnheader">What to try this semester</th></tr><tr role="row"><td role="cell" class="no">1</td><td role="cell"><a class="ty" href="#t1">AI tutors and grades</a></td><td role="cell" class="stt">Conflicting</td><td role="cell">Decide which assignment uses it, and what students do first</td></tr><tr role="row"><td role="cell" class="no">2</td><td role="cell"><a class="ty" href="#t2">How AI is used, and exams taken without AI</a></td><td role="cell" class="stt">Early research</td><td role="cell">Add a step where students close AI and redo the work alone</td></tr><tr role="row"><td role="cell" class="no">3</td><td role="cell"><a class="ty" href="#t3">Average effects across studies</a></td><td role="cell" class="stt">Conflicting</td><td role="cell">Split one assignment into steps for students and steps AI may assist</td></tr><tr role="row"><td role="cell" class="no">4</td><td role="cell"><a class="ty" href="#t4">Redesigning assessment</a></td><td role="cell" class="stt">Proposal by an international body</td><td role="cell">Give students a chance to show they can do it themselves</td></tr><tr role="row"><td role="cell" class="no">5</td><td role="cell"><a class="ty" href="#t5">AI-led exams that check understanding</a></td><td role="cell" class="stt">Course pilots</td><td role="cell">Question the student for 5 minutes about one spot in the submission</td></tr><tr role="row"><td role="cell" class="no">6</td><td role="cell"><a class="ty" href="#t6">AI grading</a></td><td role="cell" class="stt">Conflicting</td><td role="cell">Test it on mock answers, not student answers</td></tr><tr role="row"><td role="cell" class="no">7</td><td role="cell"><a class="ty" href="#t7">AI that logs in to the LMS for students</a></td><td role="cell" class="stt">Vendor position and press</td><td role="cell">Review how much online quizzes count</td></tr><tr role="row"><td role="cell" class="no">8</td><td role="cell"><a class="ty" href="#t8">AI policies by course and activity</a></td><td role="cell" class="stt">Policy change</td><td role="cell">State the AI scope of each activity in the syllabus</td></tr><tr role="row"><td role="cell" class="no">9</td><td role="cell"><a class="ty" href="#t9">AI competency and graduation</a></td><td role="cell" class="stt">Policy change</td><td role="cell">One assignment in the major that reviews AI’s answer</td></tr><tr role="row"><td role="cell" class="no">10</td><td role="cell"><a class="ty" href="#t10">Student use and training</a></td><td role="cell" class="stt">Survey data</td><td role="cell">Ten minutes in week 1: show the AI scope and how to ask</td></tr><tr role="row"><td role="cell" class="no">11</td><td role="cell"><a class="ty" href="#t11">Graduate students’ norms for AI use</a></td><td role="cell" class="stt">Survey data</td><td role="cell">Agree in the lab on what may be left to AI</td></tr><tr role="row"><td role="cell" class="no">12</td><td role="cell"><a class="ty" href="#t12">AI and faculty workload</a></td><td role="cell" class="stt">Interviews and a poll</td><td role="cell">Set aside time to review material made with AI</td></tr></table></div>
+    <h3 style="margin-top:18px">Where to Start for Your Course</h3>
+    <div class="tablewrap"><table class="gtab"><tr><th scope="row">Large introductory courses</th><td>The weight of unsupervised online quizzes (<a href="#check4">Check 4</a>); checks during class (<a href="#check2">Check 2</a>)</td></tr><tr><th scope="row">Labs and practicals</th><td>An AI-scope sentence for reports (<a href="#check1">Check 1</a>); pointing to one graph at the end of a lab (<a href="#check2">Check 2</a>). Research on using AI to prepare for labs is in <a href="#t1">Trend 1</a>, and research on grading lab reports with AI is in <a href="#t6">Trend 6</a>. We found nothing that measured the ability to carry out experiments.</td></tr><tr><th scope="row">Graduate research supervision</th><td>Deciding what to leave to AI in the lab (<a href="#t11">Trend 11</a>)</td></tr><tr><th scope="row">Courses that will not allow AI</th><td>A ‘prohibited’ policy text (<a href="https://dgistctl.github.io/trend/en/vol7/#sec3">Issue 7, practice box</a>); unsupervised online points that remain even under a ban (<a href="#check4">Check 4</a>)</td></tr></table></div>
+    <p class="jump"><a href="#check">Go straight to the five checks for the new semester</a></p>
+  </div>
+
+  <div class="openall"><button type="button" class="cp" id="openall">Expand all evidence</button></div>
+
+  <div class="sechead" id="sec1">① Learning Effects</div>
+
+  <figure class="fig" id="fig1">
+    <figcaption>Figure 1. Effects from five sources on one axis</figcaption>
+    <p class="figsub">Each dot is the average difference between the group offered an AI tool and the comparison group. The unit is the standard deviation (how spread out scores are): 0.26 means higher by 26% of a standard deviation. Solid lines are 95% intervals. If a line crosses 0, we cannot say there is a difference. A meta-analysis pools many studies to estimate an average effect.</p>
+    <div class="fr"><div class="fl">19-university trial<small>Grades, class level</small></div><div class="fp" aria-hidden="true"><i style="left:0.00%"></i><i style="left:25.00%"></i><i class=z style="left:50.00%"></i><i style="left:75.00%"></i><i style="left:100.00%"></i><u style="left:51.25%;width:30.62%"></u><b style="left:66.25%"></b></div><div class="fv"><b>+0.26</b><small>+0.02 to +0.51</small></div></div>
+    <div class="fr"><div class="fl">Maryland, same-course sections<small>Grades, 1,353 students</small></div><div class="fp" aria-hidden="true"><i style="left:0.00%"></i><i style="left:25.00%"></i><i class=z style="left:50.00%"></i><i style="left:75.00%"></i><i style="left:100.00%"></i><u style="left:6.88%;width:40.00%"></u><b style="left:26.88%"></b></div><div class="fv"><b>−0.37</b><small>−0.69 to −0.05</small></div></div>
+    <div class="fr"><div class="fl">Maryland, full sample<small>Grades, 2,379 students</small></div><div class="fp" aria-hidden="true"><i style="left:0.00%"></i><i style="left:25.00%"></i><i class=z style="left:50.00%"></i><i style="left:75.00%"></i><i style="left:100.00%"></i><u style="left:12.50%;width:39.38%"></u><b style="left:31.87%"></b></div><div class="fv"><b>−0.29</b><small>−0.60 to +0.03</small></div></div>
+    <div class="fr"><div class="fl">Mathematics meta-analysis<small>37 studies, bias-corrected</small></div><div class="fp" aria-hidden="true"><i style="left:0.00%"></i><i style="left:25.00%"></i><i class=z style="left:50.00%"></i><i style="left:75.00%"></i><i style="left:100.00%"></i><u style="left:50.00%;width:45.00%"></u><b style="left:81.25%"></b></div><div class="fv"><b>+0.50</b><small>0.00 to +0.72</small></div></div>
+    <div class="fr"><div class="fl">STEM meta-analysis<small>49 studies, bias-corrected</small></div><div class="fp" aria-hidden="true"><i style="left:0.00%"></i><i style="left:25.00%"></i><i class=z style="left:50.00%"></i><i style="left:75.00%"></i><i style="left:100.00%"></i><u class=d style="left:38.75%;width:31.87%"></u><b style="left:55.00%"></b></div><div class="fv"><b>+0.08</b><small>−0.18 to +0.33</small></div></div>
+    <div class="fr"><div class="fl">Programming meta-analysis<small>10 studies</small></div><div class="fp" aria-hidden="true"><i style="left:0.00%"></i><i style="left:25.00%"></i><i class=z style="left:50.00%"></i><i style="left:75.00%"></i><i style="left:100.00%"></i><u style="left:38.75%;width:40.62%"></u><b style="left:58.75%"></b></div><div class="fv"><b>+0.14</b><small>−0.18 to +0.47</small></div></div>
+    <div class="fr fax" aria-hidden="true"><div class="fl"></div><div class="fp"><span style="left:0.00%">−0.80</span><span style="left:25.00%">−0.40</span><span style="left:50.00%">0</span><span style="left:75.00%">+0.40</span><span style="left:100.00%">+0.80</span><em class="l">← AI group lower</em><em class="r">AI group higher →</em></div><div class="fv"></div></div>
+    <p class="fignote">Subjects, tools and tests differ, so this figure does not rank effect sizes. Read only the direction and the uncertainty. The 19-university value is the difference in change from earlier years’ grades. The Maryland values compare sections with and without the tutor; we calculated their intervals from the paper’s estimates and standard errors. The dashed line for the STEM meta-analysis is the ±0.254 given in the abstract, which may not be a 95% interval. The interval for the mathematics meta-analysis touches 0, but its authors regard it as strong evidence of an <span class="nw">effect<sup class="fn" id="r11"><a href="#fn11">[11]</a></sup>.</span></p>
+  </figure>
+
+  <div class="item" id="t1">
+    <div class="no">1</div>
+    <h2>Two large randomized experiments disagree</h2>
+    <p class="subtitle">State of the evidence: conflicting (two randomized experiments, both preprints)</p>
+    <div class="hanmadi">Grades rose in the 19-university trial. In the Maryland trial they fell or showed no clear difference, depending on the sample compared. The two trials used different tools and measured grades differently.</div>
+    <p class="body do"><b>In class:</b> It is safer not to expect gains just from giving students access to a chatbot. If you provide a tutor or chatbot, choose one activity for it and decide what students will do alone before and after. For example: ‘For the last problem of each week’s homework, write out your solution once before asking the tutor, then solve a similar problem alone in the next class.’</p>
+    <p class="keylimit"><b>Keep in mind</b> Neither experiment has been peer reviewed, and neither can isolate which design feature produced the effect.</p>
+    <details class="more" id="m1"><summary>See the evidence <small>4 sources</small></summary>
+    <p class="body"><b>The trial where grades rose.</b> Fifty-five classes (applied STEM) at 19 universities in the United States, Hong Kong and India took part. Classes drawn at random started right away with AI activities designed by their own instructors; the rest waited one semester. When the grades of 4,768 students were compared with earlier years’ grades, classes that started early gained 0.26 standard deviations more, at the class level, than classes that waited. Grades came mostly from supervised, in-person written <span class="nw">exams<sup class="fn"><a href="#fn2">[2]</a></sup>.</span> Engagement and course evaluations did not change <span class="nw">significantly<sup class="fn" id="r12"><a href="#fn12">[12]</a></sup>.</span></p>
+    <p class="body"><b>The trial where grades were lower or not clearly different.</b> The University of Maryland randomly split instructors and made an AI tutor available inside the LMS in one group’s classes only. In the full sample the authors treat as their main analysis (2,379 undergraduates), the difference in grades was not significant at the 5% <span class="nw">level<sup class="fn"><a href="#fn4">[4]</a></sup>.</span> Among the 1,353 students who could be compared across sections of the same course, final grades in sections with the tutor were 0.37 standard deviations lower (about 4 points out of <span class="nw">100)<sup class="fn"><a href="#fn3">[3]</a></sup>.</span> In STEM courses alone the gap was about 2 points, but the error was too large for a clear <span class="nw">result<sup class="fn" id="r13"><a href="#fn13">[13]</a></sup>.</span> The drop was larger for first-generation college students, which the authors call the most consistent of their subgroup <span class="nw">results<sup class="fn" id="r14"><a href="#fn14">[14]</a></sup>.</span></p>
+    <p class="body"><b>In lab preparation.</b> Second-year chemistry students did pre-lab assignments once with AI and once without. They reported that AI saved time, but instructor-assigned scores did not differ significantly. The scores were for work done with AI, so they do not measure how much was <span class="nw">learned<sup class="fn" id="r15"><a href="#fn15">[15]</a></sup>.</span></p>
+    <p class="body"><b>In electromagnetism problems.</b> The University of Göttingen in Germany randomly assigned nine recitation groups, three each, to worked examples in dialogue with a chatbot, worked examples with the same content but no dialogue, or lecture-script material. Scores of the 86 students rose under all three, and the gains did not differ significantly. There was no evidence that students learned more because the material was interactive. With only three groups per condition, small differences could have been <span class="nw">missed<sup class="fn" id="r16"><a href="#fn16">[16]</a></sup>.</span></p>
+    <p class="body"><b>We do not yet know why the results differ.</b> In the 19-university trial, most classes had students try or explain first before getting an <span class="nw">answer<sup class="fn"><a href="#fn2">[2]</a></sup></span>; Maryland’s tutor gave answers directly by <span class="nw">default<sup class="fn" id="r17"><a href="#fn17">[17]</a></sup>.</span> But that does not explain everything. Only about 15% of Maryland students (full sample) used the tutor even once, and students who never used it averaged as low as those who <span class="nw">did<sup class="fn" id="r18"><a href="#fn18">[18]</a></sup>.</span> The authors suggest that the mere presence of a tutor may have changed how AI was used in the class. Grades were also measured differently: mostly supervised exams in the 19-university trial, final course grades at Maryland.</p>
+    <div class="caveat"><b>Caveats</b> — The 19-university trial covers applied courses (statistics, optimization, data analysis and so on) taught by instructors who chose to take part, and 25 of the 55 classes were graduate courses. Many of those instructors are among the authors. Ten classes (counted by semester) were dropped from the grade analysis because AI could not be blocked in their exams, a criterion that was not <span class="nw">preregistered<sup class="fn"><a href="#fn2">[2]</a></sup>.</span> Maryland excluded three instructors who did not turn the tutor <span class="nw">on<sup class="fn"><a href="#fn17">[17]</a></sup>,</span> and students in comparison sections could also use ChatGPT and Gemini provided by the university.</div>
+    <p class="src">
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2611.19099" target="_blank" rel="noopener">Li et al., Instructor-designed AI improves learning in a randomized trial across 19 universities, arXiv:2611.19099v1 (Nov. 14, 2026)</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://doi.org/10.26300/y3f8-vh05" target="_blank" rel="noopener">Liu et al., The Effects of Course-Integrated AI Tutoring on Student Performance and Engagement, EdWorkingPaper <span class="nw">26-1598</span> (Oct. 2026)</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg r">[Research]</span>Source: <a href="https://doi.org/10.1021/acs.jchemed.6c00496" target="_blank" rel="noopener">Fernández et al., Evaluating Generative AI in Chemistry Prelabs: Efficiency Gains without Measurable Learning Benefits, Journal of Chemical Education 103(12), 7357–7365 (Nov. 17, 2026)</a> — Checked from the abstract (full text not read)<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2611.28951" target="_blank" rel="noopener">Hahn et al., AI-generated support, worked examples, and script-based learning in undergraduate physics, arXiv:2611.28951v1 (Nov. 21, 2026)</a> — Accessed Dec. 31, 2026
+    </p>
+    </details>
+  </div>
+
+  <div class="item" id="t2">
+    <div class="no">2</div>
+    <h2>How students use AI seems to change how they do on exams taken without AI</h2>
+    <p class="subtitle">State of the evidence: early research (four of six experiments that randomized the way of using AI point the same way; there are opposite results)</p>
+    <div class="hanmadi">A high score earned with AI can go with a low score on an exam taken without AI. More experiments than not found that guiding students in how to use AI beats leaving them to it. The evidence that it also beats using no AI is weak, and there are opposite results.</div>
+    <p class="body do"><b>In class:</b> After an assignment done with AI, add <b>a step where students close AI and redo a similar problem alone</b>. A score earned together says little about whether they learned. The authors of the study on AI learning modes also advise pairing them with chances to recall or apply without <span class="nw">AI<sup class="fn" id="r19"><a href="#fn19">[19]</a></sup>.</span> ‘Try it first, then ask AI’ is worth trying too, but it does not always pay off: in the experiment with 334 students, those who read alone for 10 minutes before using AI scored lower than those who used it from the <span class="nw">start<sup class="fn" id="r20"><a href="#fn20">[20]</a></sup>.</span> A prompt to give students is in <a href="#check3">Check 3</a>.</p>
+    <p class="keylimit"><b>Keep in mind</b> We found no study that tested ‘try first → ask → close AI and redo’ as a sequence. It is this issue’s proposal.</p>
+    <details class="more" id="m2"><summary>See the evidence <small>6 sources</small></summary>
+    <p class="body"><b>Six experiments that randomized the way of using AI.</b> A Middlebury team collected these separately from its own experiment. All gave students the same AI and varied only how it was used. In four, those guided to do the work themselves scored higher on later tests than those left to use AI freely; in the other two there was no significant difference. Two of the four involved middle- and high-school <span class="nw">students<sup class="fn" id="r21"><a href="#fn21">[21]</a></sup>.</span> One of the four was run at a university in Chile. Students who were emailed instructions on asking the course chatbot to ‘guide me with questions, don’t give the answer’ scored about 0.2 standard deviations higher on the final than students who had the same chatbot but no <span class="nw">email<sup class="fn" id="r22"><a href="#fn22">[22]</a></sup>.</span></p>
+    <p class="body"><b>There are opposite results.</b> In an experiment with 334 university students in Berlin, those who used an AI tutor from the start scored 0.34 standard deviations higher than those who had only the text, while those who read for 10 minutes first and then used the tutor gained only 0.13, which was not significant. The difference between the two groups (0.21) was <span class="nw">significant<sup class="fn"><a href="#fn20">[20]</a></sup>.</span> A U.S. study compared two classes totalling 54 master’s students. The class using Gemini’s Guided Learning mode (a setting that guides step by step) did better on the worksheet than the class using the standard mode, but scored 16.5 percentage points lower on a test taken right afterward without AI. This was so even though the learning-mode class had been ahead on the pretest. Students were not randomly <span class="nw">assigned<sup class="fn"><a href="#fn19">[19]</a></sup>.</span></p>
+    <p class="body"><b>An experiment that randomized whether AI was allowed.</b> Among 211 Middlebury undergraduates, the group allowed to use AI scored 7.2 percentage points higher on an immediate test taken without AI. One week later the gap had shrunk to 3.9 points and was not significant at the 5% level <span class="nw">(p=0.068)<sup class="fn" id="r23"><a href="#fn23">[23]</a></sup>.</span> From here on, the way of using AI was not randomized, so take only the direction. Students who had AI write for them scored higher on the first essay, but the advantage was gone in an essay written without AI a week <span class="nw">later<sup class="fn" id="r24"><a href="#fn24">[24]</a></sup>.</span> In a master’s course in Saudi Arabia, the class using ChatGPT, which gave answers directly, scored lower on a test five weeks later than the class using a chatbot that only asked questions <span class="nw">back<sup class="fn" id="r25"><a href="#fn25">[25]</a></sup>.</span></p>
+    <p class="body"><b>Teaching students how to ask.</b> An experiment that randomly assigned students to four ways of teaching this found no significant difference in final exam scores. We do not yet know which way works <span class="nw">best<sup class="fn" id="r26"><a href="#fn26">[26]</a></sup>.</span></p>
+    <p class="body"><b>When AI’s criticism is wrong.</b> First-year linear algebra students wrote a proof alone, discussed AI’s criticism with the AI, and then revised alone. Proofs that began with a gap in the logic improved from an average of 4.88 to 6.38 out of 9. Proofs that were sound from the start did not improve. Students contested 23 points, and the AI withdrew 14 of them. Of the other nine, five were valid, two partly valid and two invalid; students went along with the AI on eight of the nine, including both invalid ones. This is a small study of 30 pairs of proofs with no comparison <span class="nw">group<sup class="fn" id="r27"><a href="#fn27">[27]</a></sup>.</span></p>
+    <div class="caveat"><b>Caveats</b> — At Middlebury, only permission to use AI was randomized. Students chose how to use it, and the authors say this comparison describes a tendency and does not identify a cause. Students who had AI do the work were 9% of AI users, just 7 people. On the immediate test, rule violations were more common in the AI group; excluding students who admitted a violation reduced the gap from 0.28 standard deviations to 0.15–0.27 depending on the <span class="nw">criterion<sup class="fn"><a href="#fn23">[23]</a></sup>.</span> The Saudi and Gemini studies compare whole classes, so differences between classes cannot be separated from differences between tools.</div>
+    <p class="src">
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2607.08849" target="_blank" rel="noopener">Contractor &amp; Reyes, Experimental Evidence on the Learning Impact of Generative AI, arXiv:2607.08849v2 (Oct. 4, 2026)</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://docs.iza.org/dp18513.pdf" target="_blank" rel="noopener">Gallegos, Guidance Over Adoption: Experimental Evidence on AI-Assisted Learning, IZA DP No. 18513 (Mar. 2026)</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2612.22620" target="_blank" rel="noopener">Lyu, Chung &amp; Zhang, Do AI Learning Modes Improve Learning Outcomes? An Empirical Study in AI Education, arXiv:2612.22620v1 (Dec. 14, 2026)</a> — Accepted at EAAI/AAAI-27 according to the authors; accessed Dec. 30, 2026<br>
+      <span class="bdg r">[Research]</span>Source: <a href="https://doi.org/10.46328/ijte.8779" target="_blank" rel="noopener">Alamri &amp; Alhalafawy, Effects of Partial vs. Full Cognitive Offloading with Generative AI on Learning Retention, IJTE 9(4), 1023–1045 (Jul. 15, 2026)</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2602.16033" target="_blank" rel="noopener">Xiao et al., Bridging GenAI policy and practice, arXiv:2602.16033v2</a> — Covered in Issue 6<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2612.48392" target="_blank" rel="noopener">Kontorovich, Wallach &amp; Malek, Engaging with fallible and negotiable feedback: Undergraduates revise their proofs after dialogue with an LLM, arXiv:2612.48392v1 (Dec. 30, 2026)</a> — Accessed Dec. 31, 2026
+    </p>
+    </details>
+  </div>
+
+  <div class="item" id="t3">
+    <div class="no">3</div>
+    <h2>The average effect depends on which meta-analysis you read</h2>
+    <p class="subtitle">State of the evidence: conflicting (three meta-analyses)</p>
+    <div class="hanmadi">Three meta-analyses that average many studies give different answers. For STEM, the average effect moved close to 0 once the tendency for good results to be published more often was corrected. Mathematics reported a medium effect, and programming showed no clear effect.</div>
+    <p class="body do"><b>In class:</b> Pick one assignment and mark each step ‘student does’ or ‘AI may assist’. If AI is doing the step that holds the skill the assignment is meant to build, give that step back to students. An average effect size cannot make this decision for you.</p>
+    <p class="keylimit"><b>Keep in mind</b> The three analyses cover different subjects and use different inclusion criteria. For the STEM meta-analysis we read only the abstract.</p>
+    <details class="more" id="m3"><summary>See the evidence <small>3 sources</small></summary>
+    <p class="body"><b>STEM.</b> The unit is the standard deviation, as in <a href="#fig1">Figure 1</a>. A meta-analysis of 49 STEM studies looked positive on the surface. But once it corrected for the tendency of good results to be published more often (publication bias), the average dropped to 0.076 (±0.254), and it became hard to say there is an effect. Studies also differed widely, so a new study could find a large loss or a large gain. The authors conclude that AI is promising when the goal is acquiring knowledge and AI supports what students do, but can be harmful when it replaces <span class="nw">it<sup class="fn" id="r28"><a href="#fn28">[28]</a></sup>.</span></p>
+    <p class="body"><b>Mathematics.</b> The November edition of a meta-analysis updated every two months (37 studies) reported an average of 0.52 and found no clear evidence of publication bias. With correction the value is similar at 0.50, but the interval widens to 0.00–0.72 (<a href="#fig1">Figure 1</a>). For the 11 studies at university level and above it was 0.40. Studies that added AI to teaching averaged higher than those that replaced the instructor, but this compares different studies and is not <span class="nw">causal<sup class="fn" id="r29"><a href="#fn29">[29]</a></sup>.</span></p>
+    <p class="body"><b>Programming.</b> In a meta-analysis of 10 studies the average effect was not clear (0.14). Studies that allowed AI in the test showed 0.76; studies that tested without AI showed −0.06, not a significant difference. The authors suggest the higher scores may reflect reliance on the tool rather than skill. Only three studies allowed AI in the <span class="nw">test<sup class="fn" id="r30"><a href="#fn30">[30]</a></sup>.</span></p>
+    <div class="caveat"><b>Caveats</b> — The mathematics and programming meta-analyses are not peer reviewed and include studies of schoolchildren. In programming, 6 of the 10 studies involve university students and 4 are randomized experiments. A new edition of the mathematics analysis is announced for January 2027, so its numbers may change.</div>
+    <p class="src">
+      <span class="bdg r">[Research]</span>Source: <a href="https://doi.org/10.1007/s10462-026-11665-9" target="_blank" rel="noopener">Boolzen et al., Evidence of impact and interpretational limits of generative AI in STEM education, Artificial Intelligence Review 59(10), 223 (Aug. 25, 2026)</a> — Meta-analysis; checked from the abstract (full text not read)<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2601.18685" target="_blank" rel="noopener">Strohmaier et al., LLAMA LIMA: A Living Meta-Analysis on the Effects of Generative AI on Learning Mathematics (Version 6, 11/26), arXiv:2601.18685</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2605.04779" target="_blank" rel="noopener">Maier et al., A meta-analysis of the effect of generative AI on productivity and learning in programming, arXiv:2605.04779v1 (May 6, 2026)</a> — Accessed Dec. 30, 2026
+    </p>
+    </details>
+  </div>
+
+  <div class="sechead" id="sec2">② Assessment</div>
+
+  <div class="item" id="t4">
+    <div class="no">4</div>
+    <h2>OECD: verify ability directly in some assessments instead of blocking AI in all</h2>
+    <p class="subtitle">State of the evidence: proposal by an international body (not a test of effectiveness)</p>
+    <div class="hanmadi">Controlling AI in every assessment is hard. The proposal is to include some assessments that check students’ ability directly, and to mix assessments of different kinds.</div>
+    <p class="body do"><b>In class:</b> Give students a chance to show that they can do the work themselves. If you already have a supervised written exam, you do not need to create anything new. If you add new ones, start with one or two a semester: in-class problem solving or a five-minute oral, whichever suits the course. For other assignments, put the weight on feedback, but do not cut the ones that make students think for a long time. The OECD’s proposal is for degree programs, not single courses; the number of times is our suggestion.</p>
+    <p class="keylimit"><b>Keep in mind</b> The OECD report synthesizes expert opinion and literature. It does not show that these changes improve learning.</p>
+    <details class="more" id="m4"><summary>See the evidence <small>5 sources</small></summary>
+    <p class="body">In a report of December 14, 2026, the OECD judged that unsupervised assignments are weaker evidence than before AI spread. Trying to control AI in every assessment, it said, would achieve little, cost a lot and could harm learning. Among the options for policymakers, it lists having each degree program include some controlled assessments, such as supervised exams or face-to-face questioning, and mixing assessments that differ in format and <span class="nw">supervision<sup class="fn"><a href="#fn5">[5]</a></sup>.</span> Control does not necessarily mean banning AI, and the ability to use AI well may also need to be <span class="nw">assessed<sup class="fn" id="r31"><a href="#fn31">[31]</a></sup>.</span></p>
+    <p class="body">Opinions differ on process records. The OECD says that drafts and reflections can also be made or dressed up by AI, so instructors should watch students decide, give reasons and revise on the <span class="nw">spot<sup class="fn"><a href="#fn6">[6]</a></sup>.</span> The Korean Educational Development Institute (KEDI) proposes the opposite: using prompts, revision records and evidence of fact-checking in <span class="nw">assessment<sup class="fn" id="r32"><a href="#fn32">[32]</a></sup>.</span> In a study that interviewed 21 university faculty in mainland China every year for four years from 2023, 12 of the 18 who completed all four rounds moved from resisting AI at first to setting permitted ranges and collecting records of use. By 2026, however, they were worried again: even when an assignment followed the rules, it was hard to tell whether the student had exercised their own <span class="nw">judgment<sup class="fn" id="r33"><a href="#fn33">[33]</a></sup>.</span></p>
+    <p class="body"><b>Allowing AI in an exam may also change what the score means.</b> Ninety-five undergraduates in engineering and computer science courses took short in-class tests, one week without AI and the next week with it. The average rose from 54.7 to 69.9. Students with lower first scores gained more, but the authors warn against reading this as direct evidence that AI helped them more, because a statistical artifact (regression to the mean) may be <span class="nw">involved<sup class="fn" id="r34"><a href="#fn34">[34]</a></sup>.</span> A score earned with AI is hard to read as meaning the same as one earned without it (our interpretation).</p>
+    <div class="caveat"><b>Caveats</b> — Supervised exams are not airtight either. Wearables such as smart glasses are hard to stop with in-room supervision <span class="nw">alone<sup class="fn"><a href="#fn31">[31]</a></sup>,</span> and major universities in the Seoul area restricted them in December <span class="nw">finals<sup class="fn" id="r35"><a href="#fn35">[35]</a></sup>.</span> The report also says that conditions such as time limits and supervision affect scores apart from ability and can be a barrier for some <span class="nw">students<sup class="fn"><a href="#fn5">[5]</a></sup>.</span> It adds that redesigning assessment across a program is more than individual instructors can handle <span class="nw">alone<sup class="fn"><a href="#fn31">[31]</a></sup>.</span></div>
+    <p class="src">
+      <span class="bdg i">[Institutional Report]</span>Source: <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/12/assessing-students-in-an-age-of-ai_582ce3a0/880142bc-en.pdf" target="_blank" rel="noopener">OECD, Assessing students in an age of AI (Dec. 14, 2026)</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg n">[Press]</span>Source: <a href="https://www.heraldk.com/article/2026121023460328126" target="_blank" rel="noopener">Herald Business, Universities at ‘War With AI Cheating’ (Dec. 10, 2026, in Korean)</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg i">[Institutional Report]</span>Source: <a href="https://www.fnnews.com/news/202611261147323869" target="_blank" rel="noopener">Korean Educational Development Institute (KEDI), press release on KEDI Brief No. 22, 2026 (Nov. 26, 2026, in Korean)</a> — Checked from the press release; the brief itself was not read. The link is a Financial News article on the same release<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2612.09002" target="_blank" rel="noopener">Meng et al., What Counts as Evidence of Student Judgment? A Four-Year Longitudinal Study, arXiv:2612.09002v1 (Dec. 5, 2026)</a> — Accessed Dec. 31, 2026<br>
+      <span class="bdg r">[Research]</span>Source: <a href="https://doi.org/10.1007/s10639-026-14178-8" target="_blank" rel="noopener">Beimel et al., Rethinking student examinations in STEM education in the age of generative AI: evidence from a controlled experiment, Education and Information Technologies 31 (Oct. 26, 2026)</a> — Accessed Dec. 31, 2026
+    </p>
+    </details>
+  </div>
+
+  <div class="item" id="t5">
+    <div class="no">5</div>
+    <h2>Exams in which AI questions students directly have appeared</h2>
+    <p class="subtitle">State of the evidence: course pilots (two, both preprints)</p>
+    <div class="hanmadi">In one course in Israel, 247 students answered an AI’s questions about their own code in writing. Scores for code quality and for explanation were almost unrelated. A course at New York University gave a spoken exam with voice AI.</div>
+    <p class="body do"><b>In class:</b> Borrow the way of asking rather than the system. Point to one line, one figure or one equation in the student’s work and ask, “Why did you do it this way?” Use it to check understanding and give a chance to explain again, not to carry many points.</p>
+    <p class="keylimit"><b>Keep in mind</b> Both cases are pilots in a single course, and AI did the grading. Whether they measure understanding properly has not been validated.</p>
+    <details class="more" id="m5"><summary>See the evidence <small>2 sources</small></summary>
+    <p class="body">The first case is an operating systems course at Bar-Ilan University in Israel. The AI points to specific lines in a student’s submitted code and asks three questions; the student has 16 minutes to type answers. The researchers call it ‘oral’, but it is not spoken. Across three assignments, 546 exams were held (most students took two), and model fees averaged no more than $1.37 per exam. Teaching assistants’ time came on top: about 80 hours to build the system and about 40 to run <span class="nw">it<sup class="fn" id="r36"><a href="#fn36">[36]</a></sup>.</span></p>
+    <p class="body">What is interesting is how the scores relate. Code quality and explanation scores on the same assignment were almost uncorrelated (−0.07), while explanation scores were related to students’ overall GPA <span class="nw">(0.42)<sup class="fn"><a href="#fn36">[36]</a></sup>.</span> One could read this as saying that the quality of the product tells you little about the student’s understanding. But AI gave both scores, and the authors note that their data do not test this reading.</p>
+    <p class="body"><b>Some AI asks out loud.</b> An AI product management course at NYU Stern used voice AI to give oral exams to 73 students over two semesters, with three AI models grading. AI fees for grading came to less than $1 per exam. Among students who answered the survey, 70% in the first semester and 66% in the second agreed it tested their actual understanding, while 83% and 63% found it more stressful than a written exam. Compared with a written exam, 20% and 22% said it measured their understanding better, and 50% and 41% said worse. The three models’ independent scores did not agree well; they matched only after the models saw one another’s grading. The authors say that such agreement still does not mean understanding was measured properly. The AI received only a summary of each project and never saw the submission <span class="nw">itself<sup class="fn" id="r37"><a href="#fn37">[37]</a></sup>.</span></p>
+    <div class="caveat"><b>Caveats</b> — Scores from the same student on two different assignments correlated at 0.31. It is not clear whether this is error or a real difference in understanding between assignments. A human-led exam elsewhere, with two five-minute sessions, was similar at <span class="nw">0.34<sup class="fn" id="r38"><a href="#fn38">[38]</a></sup>.</span> Whether AI or a person asks, it is safer not to let a single round of questions move grades much (our judgment). The authors of the Israeli study also say two or more rounds are better if it counts toward grades, and name the lack of a comparison with human examiners as the clearest limitation. That exam had no proctor, but it ran on computers with outside programs and the web blocked, and was recorded. All five appeals against explanation scores were upheld when teaching assistants reviewed them. The correlation with GPA is only an indirect sign that the exam measures understanding.</div>
+    <p class="src">
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2611.26836" target="_blank" rel="noopener">Sarne et al., Explain Your Code: AI-Based Examination at Class Scale, arXiv:2611.26836v1 (Nov. 19, 2026)</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2603.18221" target="_blank" rel="noopener">Rizakos &amp; Ipeirotis, Scalable and Personalized Oral Assessments Using Voice AI, arXiv:2603.18221v2 (May 15, 2026)</a> — Accessed Dec. 31, 2026
+    </p>
+    </details>
+  </div>
+
+  <div class="item" id="t6">
+    <div class="no">6</div>
+    <h2>AI grading matches in some courses and models and misses in others</h2>
+    <p class="subtitle">State of the evidence: conflicting (single-course and mock-answer studies, and an institutional report)</p>
+    <div class="hanmadi">In some cases total scores move with human scores. But whether AI is lenient or strict varies by model, and it wavers on diagrams and at grade boundaries.</div>
+    <p class="body do"><b>In class:</b> As a default, do not put student answers into AI. The guidelines of the Korean Council for University Education (KCUE) say not to enter non-public material such as assignments, exam questions and student submissions into AI <span class="nw">tools<sup class="fn" id="r39"><a href="#fn39">[39]</a></sup>.</span> If you want to know how well AI grading fits your course, try it with questions you have already released and mock answers you write yourself. Include diagram questions and answers near grade boundaries: those are the two places where AI wavered in the computer graphics midterm <span class="nw">study<sup class="fn" id="r40"><a href="#fn40">[40]</a></sup>.</span> A match on mock answers does not mean a match on real ones. Even in an environment your university has approved, <b>a person should look at the paper and settle every score.</b> The authors of two of the AI grading studies recommend the <span class="nw">same<sup class="fn"><a href="#fn40">[40]</a></sup><sup class="fn" id="r41"><a href="#fn41">[41]</a></sup>.</span> If a student appeals, a person looks at the paper again. The Ministry of Education’s draft says that running the same AI once more must not stand in for a <span class="nw">review<sup class="fn"><a href="#fn9">[9]</a></sup>.</span></p>
+    <p class="keylimit"><b>Keep in mind</b> Courses, answer formats and the meaning of ‘accuracy’ differ from study to study, so the numbers cannot be compared side by side.</p>
+    <details class="more" id="m6"><summary>See the evidence <small>7 sources</small></summary>
+    <p class="body">In a computer graphics midterm in Saudi Arabia, total scores from AI moved closely with the professor’s (correlation 0.92, 20 papers). But AI was 1.13 points out of 20 more lenient on average and was weak on diagram questions. When 15 papers were graded again five days later, 3 got a different grade. In one case AI <b>graded some questions by looking at another student’s paper and gave no warning.</b> The professor’s review missed it too; it came to light only later, during data <span class="nw">analysis<sup class="fn"><a href="#fn40">[40]</a></sup>.</span></p>
+    <p class="body">In a study comparing feedback in a computer science course, the three models split into strict, lenient and nearly neutral. On low-scoring answers, 31.5% of the instructor’s feedback pointed out a misconception, against 5–7% of AI’s. This was detected by keywords, and whether the comments were right was not <span class="nw">measured<sup class="fn" id="r42"><a href="#fn42">[42]</a></sup>.</span> In electrical and electronic engineering, a study reported accuracy mostly above 92.5%, but that evaluates scores and feedback together on 932 mock answers, not student <span class="nw">answers<sup class="fn"><a href="#fn41">[41]</a></sup>.</span> For 57 physics lab reports in Uruguay, AI and instructor rankings agreed only weakly (correlation 0.38). The authors say AI scores cannot replace instructor <span class="nw">grading<sup class="fn" id="r43"><a href="#fn43">[43]</a></sup>.</span></p>
+    <p class="body">Essays are another matter. For 761 psychology essays from three UK universities, AI matched the human grade 35–63% of the time depending on the university, and tended to mark good writing down and weak writing up. The data mix exam answers and coursework, so this should not be read as a difference between <span class="nw">universities<sup class="fn" id="r44"><a href="#fn44">[44]</a></sup>.</span></p>
+    <div class="caveat"><b>Caveats</b> — In the midterm study, a single author was the reference grader.</div>
+    <p class="src">
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2611.13217" target="_blank" rel="noopener">AlGhamdi, Reliability of Claude Code as an Agentic AI Grading System for Handwritten University Exams, arXiv:2611.13217v3</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2610.09460" target="_blank" rel="noopener">Zhao, Jiao &amp; Xu, Beyond Score Accuracy: Examining the Diagnostic Quality of LLM-Generated Structured Assessment in Higher Education, arXiv:2610.09460v1</a> — In the ICCE 2026 proceedings; peer-review status not confirmed<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2612.05548" target="_blank" rel="noopener">Ni et al., Design and Evaluation of a Generative AI-Supported Feedback System in Electrical and Electronic Engineering, paper presented at AAEE 2026 (Australasian Association for Engineering Education), arXiv:2612.05548v1</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2603.20412" target="_blank" rel="noopener">Abreu et al., Exploring the potential of ChatGPT for feedback and evaluation in experimental physics, arXiv:2603.20412v2 (Jun. 22, 2026)</a> — Accessed Dec. 30, 2026<br>
+      <span class="bdg i">[Institutional Report]</span>Source: <a href="https://www.cam.ac.uk/stories/ai-university-essay-grading" target="_blank" rel="noopener">University of Cambridge et al., AI in University Assessment: Evaluating the Opportunities and Risks of Automated Marking (May 2026)</a> — Checked from the summary report released by the team and the university press release<br>
+      <span class="bdg i">[Institutional Report]</span>Source: Korean Council for University Education (KCUE), Guidelines on the Ethical Use of AI in Universities (Aug. 21, 2026; circulated to universities by the Ministry of Education, in Korean) — Stating the policy in the syllabus, types of permitted use, scope<br>
+      <span class="bdg i">[Institutional Report]</span>Source: <a href="https://eiec.kdi.re.kr/policy/materialView.do?num=291471" target="_blank" rel="noopener">Ministry of Education (Korea), draft Ethical Principles for AI in Education 2026 (Dec. 16, 2026, in Korean)</a> — Checked from the full 39-page text and the press release; to be finalized before the new semester
+    </p>
+    </details>
+  </div>
+
+  <div class="sechead" id="sec3">③ Tools and Rules</div>
+
+  <div class="item" id="t7">
+    <div class="no">7</div>
+    <h2>AI agents can log in to the LMS in a student’s place</h2>
+    <p class="subtitle">State of the evidence: vendor position and press reports (no survey of agent use; the studies on supervision and grades are preprints)</p>
+    <div class="hanmadi">Blackboard says a vendor on its own cannot identify or block AI agents. In Korea, too, large-scale AI use came to light in a remote online final.</div>
+    <p class="body do"><b>In class:</b> Look at the points you give for unsupervised online quizzes, number of discussion posts and login records. Keep these as practice with a lower weight, or check the same content once more in class. The KCUE guidelines also recommend giving online exams a relatively smaller share of the <span class="nw">grade<sup class="fn"><a href="#fn39">[39]</a></sup>.</span> Extending this to discussion and login points is our suggestion. If you must hold an online exam, tell students at the start of the semester that they may be asked to explain their answers later, and how that will work. In week 1, also point out that handing an account to AI is a security problem.</p>
+    <p class="keylimit"><b>Keep in mind</b> That agents are hard to block is the vendors’ view. We did not find a survey showing how much students actually use agents.</p>
+    <details class="more" id="m7"><summary>See the evidence <small>7 sources</small></summary>
+    <p class="body">An AI agent is a program that moves across several screens to carry out a task on its own. If a student hands over an account, it can log in to the LMS, read the materials, and even do the assignments and discussions. Because it looks like the student’s own login, Blackboard wrote in a February 2026 statement that “at this time” learning technology vendors working alone cannot identify or block <span class="nw">agents<sup class="fn" id="r45"><a href="#fn45">[45]</a></sup>.</span> In a New York Times report in August, several LMS vendors also said there is no sure way to block <span class="nw">them<sup class="fn" id="r46"><a href="#fn46">[46]</a></sup>.</span></p>
+    <p class="body"><b>Without supervision, scores also seem to mean something different.</b> This evidence concerns generative AI in general, not agents. On the online math platform ALEKS, after ChatGPT appeared, students got word problems, which are easy to hand to AI, right less often under supervision and more often without it (change relative to graph <span class="nw">problems)<sup class="fn" id="r47"><a href="#fn47">[47]</a></sup>.</span> Looking only at unsupervised scores, ability can seem to have grown (our interpretation). Whether grades rose as well varies by <span class="nw">study<sup class="fn" id="r48"><a href="#fn48">[48]</a></sup>.</span></p>
+    <p class="body"><b>Korea University’s online final.</b> On December 17, a professor teaching a general-education course included one question that students could not have answered if they had worked it out themselves. Of 956 examinees, 164 were flagged for a check, including those who answered that question, and about 120 admitted in interviews that they had used AI. The other 44 were still giving their accounts at the time of the report, and some students reportedly had their original scores restored afterward. Students objected to being told of an oral exam two days beforehand, and some said they had simply known the background. The professor’s side apologized to any student wrongly suspected and said that scores would stand for students confirmed not to have used AI, with interviews and rescheduling <span class="nw">offered<sup class="fn"><a href="#fn10">[10]</a></sup>.</span> This is a case of ordinary AI use; there was no report that agents were involved.</p>
+    <div class="caveat"><b>Caveats</b> — Four of the five authors of the ALEKS study are employees of the company that runs it, and AI use was not observed directly. We did not test agents ourselves for this issue.</div>
+    <p class="src">
+      <span class="bdg o">[Open Resource]</span>Source: <a href="https://community.blackboard.com/pages/ai-agents-in-pedagogy" target="_blank" rel="noopener">Blackboard, Responding to the Threat of AI Agents in Pedagogy (Feb. 2026)</a> — Position statement by an LMS vendor<br>
+      <span class="bdg n">[Press]</span>Source: <a href="https://www.thestar.com.my/tech/tech-news/2026/08/16/ai-agents-are-taking-entire-online-courses-for-cheating-students" target="_blank" rel="noopener">The Star (reprinting The New York Times), AI agents are taking entire online courses for cheating students (Aug. 16, 2026)</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2605.21629" target="_blank" rel="noopener">Rismanchian et al., Faster Completion, Less Learning: Generative AI Reduced Study Time on Math Problems and the Knowledge They Build, arXiv:2605.21629v3 (Jul. 13, 2026)</a> — Four of the five authors are employees of the company that runs the platform studied<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://escholarship.org/uc/item/80x8d3qd" target="_blank" rel="noopener">Chirikov, Artificial Intelligence and Grade Inflation, UC Berkeley CSHE (May 2026)</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2607.21534" target="_blank" rel="noopener">Zumel Dumlao et al., Generative AI Availability, Grades, and Student Satisfaction at a Large University, arXiv:2607.21534v3 (Oct. 14, 2026)</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg i">[Institutional Report]</span>Source: Korean Council for University Education (KCUE), Guidelines on the Ethical Use of AI in Universities (Aug. 21, 2026; circulated to universities by the Ministry of Education, in Korean) — Stating the policy in the syllabus, types of permitted use, scope<br>
+      <span class="bdg n">[Press]</span>Source: <a href="https://www.mt.co.kr/society/2026/12/22/2026122209503061159" target="_blank" rel="noopener">Money Today, More Than 120 Caught Using AI by a ‘Trap Question’: Uproar Over a Korea University Final (Dec. 22, 2026, in Korean)</a> — Accessed Dec. 31, 2026
+    </p>
+    </details>
+  </div>
+
+  <div class="item" id="t8">
+    <div class="no">8</div>
+    <h2>Some universities now want an AI policy for each activity</h2>
+    <p class="subtitle">State of the evidence: policy change (no data on the effect of activity-level labels)</p>
+    <div class="hanmadi">KAIST has set out three types for activities, and Seoul National University’s computer science department four levels for assignments. An MIT committee recommends a menu of policies for each course to choose from.</div>
+    <p class="body do"><b>In class:</b> Set one default range for the whole course, and write a separate range for any activity that differs. <a href="#check1">Check 1</a> below has examples. Add a sentence on why you set it that way.</p>
+    <p class="keylimit"><b>Keep in mind</b> KAIST’s plan has not yet taken effect, and we did not find evidence that labelling each activity reduces confusion or misconduct.</p>
+    <details class="more" id="m8"><summary>See the evidence <small>8 sources</small></summary>
+    <p class="body">From Spring 2027, KAIST plans to have class activities sorted into <b>AI-Free, AI-Aided and AI-Based</b> and stated in the syllabus. This is the first step of an education reform; the basic framework for the rest is due by February, to be phased in as conditions allow. Within one course, basic problems might be done without AI, reports with its help, and data analysis with AI as a core tool. A committee to build teaching and assessment models was launched on December <span class="nw">22<sup class="fn"><a href="#fn7">[7]</a></sup>.</span></p>
+    <p class="body">Guidelines that Seoul National University drew up in January leave the permitted range to the instructor. In October its Department of Computer Science and Engineering published guidelines that divide AI use into four levels according to the nature of the assignment and the goal of the assessment, and that call for checking whether students can explain work done with AI. The College of Engineering is preparing its own <span class="nw">guidelines<sup class="fn"><a href="#fn8">[8]</a></sup>.</span></p>
+    <p class="body">In December, the board of the State University of New York (64 campuses) put forward an addition to its AI policy and opened a 45-day comment period. Before the 2027–28 academic year, syllabi would have to state how AI may be used in activities, assignments and assessments, and instructors would disclose their own AI use. Online courses without set meeting times, such as recorded lectures, would need at least one element that demonstrates learning, such as a live activity, an in-person proctored exam, a live oral presentation, a narrated presentation, or progressive assignments that track <span class="nw">learning<sup class="fn" id="r49"><a href="#fn49">[49]</a></sup>.</span></p>
+    <p class="body">An MIT committee’s August report judged that AI can produce a plausible answer to almost any written assignment in undergraduate education. Instead of one rule for the whole institute, it recommends a common menu for courses to choose from, with <b>reasons</b> tied to learning goals written into the policy. It also advises against relying on AI <span class="nw">detectors<sup class="fn" id="r50"><a href="#fn50">[50]</a></sup>.</span> For the fall semester MIT released a menu of four policies and left it to instructors whether to use <span class="nw">it<sup class="fn" id="r51"><a href="#fn51">[51]</a></sup>.</span></p>
+    <p class="body">The KCUE guidelines likewise recommend stating a range in the syllabus, such as prohibited, limited or permitted use, and explaining the basis for it in terms of the learning goals. Choosing ‘prohibited’ means no AI in class activities, assignments or exams; standards for individual assignments can be written <span class="nw">separately<sup class="fn"><a href="#fn39">[39]</a></sup>.</span></p>
+    <p class="body">On December 16 the Ministry of Education released a draft revision of its Ethical Principles for AI in Education. It asks instructors to tell students the permitted range of AI and how to disclose it for each assignment, and to disclose AI use in their own materials where needed. Misconduct should not be established from AI-detection software or an AI’s guess alone; the student’s explanation and other evidence should be considered too. The principles are to be finalized before the new semester and are not legally <span class="nw">binding<sup class="fn"><a href="#fn9">[9]</a></sup>.</span></p>
+    <div class="caveat"><b>Caveats</b> — The information on KAIST, Seoul National University and the State University of New York comes from press reports. Writing a rule down does not mean it will be followed. In a study that interviewed 20 U.S. undergraduates, one student in a course that allowed AI if prompts were disclosed submitted only the first few and kept quiet about the <span class="nw">rest<sup class="fn" id="r52"><a href="#fn52">[52]</a></sup>.</span> In the KEDI survey, students who felt their university’s AI guidelines were clear also scored higher on the survey’s measures of in-depth learning. This is self-reported and concerns university-level guidelines, so it cannot be read as <span class="nw">causal<sup class="fn"><a href="#fn32">[32]</a></sup>.</span></div>
+    <p class="src">
+      <span class="bdg n">[Press]</span>Source: <a href="https://news.unn.net/news/articleView.html?idxno=603121" target="_blank" rel="noopener">UNN (Korean university newspaper), KAIST Redesigns University Education for the AI Era, From Teaching and Assessment to Admissions (Dec. 23, 2026, in Korean)</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg n">[Press]</span>Source: <a href="https://biz.heraldcorp.com/article/10984023" target="_blank" rel="noopener">Herald Business, Seoul National University Student Suspended for One Month Over ‘AI Cheating’; Trouble Continues Despite a Run of AI Guidelines (Dec. 30, 2026, in Korean)</a> — Accessed Dec. 31, 2026<br>
+      <span class="bdg n">[Press]</span>Source: <a href="https://www.insidehighered.com/news/student-success/academic-life/2026/12/16/suny-moves-protect-learning-ai-era" target="_blank" rel="noopener">Inside Higher Ed, SUNY Moves to Protect Learning in the AI Era (Dec. 16, 2026)</a> — Accessed Dec. 31, 2026; the board resolution itself was not read<br>
+      <span class="bdg i">[Institutional Report]</span>Source: <a href="https://aiandeducation.mit.edu/report/" target="_blank" rel="noopener">MIT, Report of MIT’s Ad Hoc Committee on AI Use in Teaching, Learning, and Research Training (Aug. 13, 2026)</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg i">[Institutional Report]</span>Source: Korean Council for University Education (KCUE), Guidelines on the Ethical Use of AI in Universities (Aug. 21, 2026; circulated to universities by the Ministry of Education, in Korean) — Stating the policy in the syllabus, types of permitted use, scope<br>
+      <span class="bdg i">[Institutional Report]</span>Source: <a href="https://eiec.kdi.re.kr/policy/materialView.do?num=291471" target="_blank" rel="noopener">Ministry of Education (Korea), draft Ethical Principles for AI in Education 2026 (Dec. 16, 2026, in Korean)</a> — Checked from the full 39-page text and the press release; to be finalized before the new semester<br>
+      <span class="bdg i">[Institutional Report]</span>Source: <a href="https://www.fnnews.com/news/202611261147323869" target="_blank" rel="noopener">Korean Educational Development Institute (KEDI), press release on KEDI Brief No. 22, 2026 (Nov. 26, 2026, in Korean)</a> — Checked from the press release; the brief itself was not read. The link is a Financial News article on the same release<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2605.29090" target="_blank" rel="noopener">Kim et al., “It’s OK Because…”: The Wild West of Student Rationalization of AI Use in Academic Writing, arXiv:2605.29090v1 (May 2026)</a> — Accessed Dec. 30, 2026
+    </p>
+    </details>
+  </div>
+
+  <div class="item" id="t9">
+    <div class="no">9</div>
+    <h2>A university has made AI competency a graduation requirement</h2>
+    <p class="subtitle">State of the evidence: policy change (no outcome data for either program)</p>
+    <div class="hanmadi">Purdue made AI competency a graduation requirement for students entering in fall 2026. In Korea, the number of universities funded to develop AI courses will grow from 20 to 40.</div>
+    <p class="body do"><b>In class:</b> You do not need a new course. In one assignment in the major, hand out an AI answer and have students find what is wrong and give reasons. You will see their disciplinary knowledge and their judgment about AI together.</p>
+    <p class="keylimit"><b>Keep in mind</b> The only figures known for Purdue and the Korean program are participation counts. There are no results yet on whether students’ competence grew.</p>
+    <details class="more" id="m9"><summary>See the evidence <small>3 sources</small></summary>
+    <p class="body">Purdue added ‘AI working competency’ to the learning outcomes of its core curriculum and identified, created or revised 22 courses that satisfy it. It puts critical judgment and responsible use ahead of how to operate particular <span class="nw">tools<sup class="fn" id="r53"><a href="#fn53">[53]</a></sup>.</span></p>
+    <p class="body">In Korea, in the first year of the Ministry of Education’s program to support basic AI curricula at universities, 20 universities developed or revised 164 courses, which 20,541 students took. In 2027 the program grows to 40 universities and strengthens teaching for non-engineering <span class="nw">fields<sup class="fn" id="r54"><a href="#fn54">[54]</a></sup>.</span></p>
+    <p class="body">An experiment elsewhere hints at what improves when AI is taught. Carnegie Mellon randomly divided 53 courses and gave one group a 90-minute online module. Knowledge of how AI works and skill in prompting it rose. Knowledge of responsible use and the ability to evaluate AI’s answers did not rise significantly more than in the comparison <span class="nw">group<sup class="fn" id="r55"><a href="#fn55">[55]</a></sup>.</span></p>
+    <div class="caveat"><b>Caveats</b> — The Carnegie Mellon experiment measured results a few days after the module, in courses whose instructors volunteered.</div>
+    <p class="src">
+      <span class="bdg i">[Institutional Report]</span>Source: <a href="https://www.purdue.edu/newsroom/2026/Q3/purdues-ai-competency-graduation-requirement-begins-in-every-undergraduate-degree-program/" target="_blank" rel="noopener">Purdue University, Purdue’s AI competency graduation requirement begins in every undergraduate degree program (Aug. 19, 2026)</a> — University press release<br>
+      <span class="bdg n">[Press]</span>Source: <a href="https://news.unn.net/news/articleView.html?idxno=602965" target="_blank" rel="noopener">UNN, 164 Courses Developed or Revised in the First Year of ‘Basic AI Education’ Support for Universities (Dec. 21, 2026, in Korean)</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg r">[Research]</span>Source: <a href="https://doi.org/10.1016/j.compedu.2026.105640" target="_blank" rel="noopener">Connell Pensky et al., Can asynchronous learning modules about generative AI increase students’ knowledge, skills, and self-efficacy for genAI?, Computers &amp; Education 250, 105640 (2026)</a> — Checked from the <a href="https://www.cmu.edu/teaching/gaitar/gaitaratscale/asynchronouslearningmodules.html">research team’s summary</a> (full text not read)
+    </p>
+    </details>
+  </div>
+
+  <div class="sechead" id="sec4">④ Students and Faculty</div>
+
+  <div class="item" id="t10">
+    <div class="no">10</div>
+    <h2>Most students use AI, but fewer than four in ten have been taught</h2>
+    <p class="subtitle">State of the evidence: survey data (self-reported)</p>
+    <div class="hanmadi">Among Korean university students who use AI, 79.4% said they use it often. Only 37.7% had received training or support from their university.</div>
+    <p class="body do"><b>In class:</b> Spend ten minutes in week 1. Explain the AI scope in your syllabus out loud, then take one practice problem and show side by side what comes back when you ask for the answer and when you ask only for a hint. The KCUE guidelines also recommend explaining the policy in the first class and discussing it with <span class="nw">students<sup class="fn"><a href="#fn39">[39]</a></sup>.</span></p>
+    <p class="keylimit"><b>Keep in mind</b> This is a 2025 survey that analyzed only students who use generative AI. It cannot be read as a share of all university students.</p>
+    <details class="more" id="m10"><summary>See the evidence <small>6 sources</small></summary>
+    <p class="body">These figures come from KEDI’s analysis of about 30,000 undergraduates who use generative AI. Those who felt there were clear guidelines came to 31.9%, fewer than one in three. The purposes were improving assignments and getting feedback (60.2%), reducing the burden (31.7%), and exploring beyond class (8.1%). Students who used AI very often scored higher on the survey’s measures of in-depth learning than occasional users. Yet at the same frequency, students who used it to improve assignments or to explore scored higher than those who used it to reduce the burden, and the gap was larger for <span class="nw">exploring<sup class="fn"><a href="#fn32">[32]</a></sup>.</span></p>
+    <p class="body">In an October survey of 1,000 students by the university newspaper UNN, only 0.6% had never used generative <span class="nw">AI<sup class="fn" id="r56"><a href="#fn56">[56]</a></sup>.</span></p>
+    <p class="body">The share of students who used AI without permission ranges widely by survey, from 9% to 47%. The OECD notes that detected cases are rising, but that it is not yet established whether AI has increased cheating <span class="nw">itself<sup class="fn" id="r57"><a href="#fn57">[57]</a></sup>.</span> In Korea, recorded cases of AI cheating in regular university exams came to 19 from January 2020 to August <span class="nw">2026<sup class="fn" id="r58"><a href="#fn58">[58]</a></sup>.</span> This is a count of cases gathered by the ministry; it does not tell us how many people were involved or how many cases went unnoticed (our interpretation). The ministry plans a further survey covering second-semester midterms and <span class="nw">finals<sup class="fn"><a href="#fn58">[58]</a></sup>.</span></p>
+    <p class="body"><b>In physics homework.</b> Among 560 physics students at one university in Israel and one in the United States, the most frequent uses of AI were explaining concepts, checking a finished answer and getting hints. Overall, 22% said they often request a complete solution; this was common in Israel and rare in the United States. Half of all respondents saw such requests as a serious violation. Students regarded hints as acceptable, but in practice those who often asked for hints tended also to ask often for solutions. The authors say that stating what is allowed is a good starting point but not enough, and that students may also need guidance on asking in ways that leave the work to <span class="nw">them<sup class="fn" id="r59"><a href="#fn59">[59]</a></sup>.</span> For example: ‘You may ask which law applies, but you may not ask for the next equation’ (our example).</p>
+    <div class="caveat"><b>Caveats</b> — The KEDI survey was done before the KCUE guidelines came out. The link between purpose and learning experience is not causal. The UNN survey drew on the newspaper’s own panel.</div>
+    <p class="src">
+      <span class="bdg i">[Institutional Report]</span>Source: <a href="https://www.fnnews.com/news/202611261147323869" target="_blank" rel="noopener">Korean Educational Development Institute (KEDI), press release on KEDI Brief No. 22, 2026 (Nov. 26, 2026, in Korean)</a> — Checked from the press release; the brief itself was not read. The link is a Financial News article on the same release<br>
+      <span class="bdg n">[Press]</span>Source: <a href="https://news.unn.net/news/articleView.html?idxno=601319" target="_blank" rel="noopener">UNN, 99.4% of University Students Have Used Generative AI (Dec. 15, 2026, in Korean)</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg i">[Institutional Report]</span>Source: <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/12/assessing-students-in-an-age-of-ai_582ce3a0/880142bc-en.pdf" target="_blank" rel="noopener">OECD, Assessing students in an age of AI (Dec. 14, 2026)</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg i">[Institutional Report]</span>Source: Korean Council for University Education (KCUE), Guidelines on the Ethical Use of AI in Universities (Aug. 21, 2026; circulated to universities by the Ministry of Education, in Korean) — Stating the policy in the syllabus, types of permitted use, scope<br>
+      <span class="bdg n">[Press]</span>Source: <a href="https://view.asiae.co.kr/article/2026112609394682874" target="_blank" rel="noopener">Asia Business Daily, Ministry of Education to Survey AI Cheating in Midterms and Finals Again (Nov. 26, 2026, in Korean)</a> — Accessed Dec. 31, 2026<br>
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2612.39289" target="_blank" rel="noopener">Ben-Zion et al., A hint or the solution: Cross-national patterns of AI use and perceived academic integrity in physics homework, arXiv:2612.39289v1 (Dec. 23, 2026)</a> — Accessed Dec. 31, 2026
+    </p>
+    </details>
+  </div>
+
+  <div class="item" id="t11">
+    <div class="no">11</div>
+    <h2>Doctoral students most often draw the line by type of task</h2>
+    <p class="subtitle">State of the evidence: survey data (self-selected sample, preprint)</p>
+    <div class="hanmadi">The largest group were ‘division of labor’ types: fairly comfortable using AI to organize literature, far less so for writing, analysis or experimental design.</div>
+    <p class="body do"><b>In the lab:</b> At the first meeting of the semester, list literature search, summaries, code, data analysis, figures and manuscript text one per line, and mark each together as ‘may delegate / use after checking / do it ourselves’. Also decide whether unpublished data and manuscripts under review may go into outside AI tools, and who checks the target journal’s rules on disclosing AI. Until you decide, keep such data and manuscripts out.</p>
+    <p class="keylimit"><b>Keep in mind</b> The survey asked how comfortable people feel. It did not measure right and wrong or actual behavior.</p>
+    <details class="more" id="m11"><summary>See the evidence <small>3 sources</small></summary>
+    <p class="body">This study analyzed 3,785 doctoral students in science, engineering and biomedicine who answered Nature’s 2025 graduate survey. Division-of-labor types were the largest group at 44%, followed by those mostly uncomfortable (34%), mostly comfortable (16%) and undecided <span class="nw">(7%)<sup class="fn" id="r60"><a href="#fn60">[60]</a></sup>.</span> A little over half (53%) said they use AI for research daily or <span class="nw">weekly<sup class="fn"><a href="#fn60">[60]</a></sup>.</span></p>
+    <p class="body">The KCUE guidelines do not cover AI use in <span class="nw">research<sup class="fn"><a href="#fn39">[39]</a></sup>.</span> Norms inside the lab are left for advisors and students to settle (our interpretation).</p>
+    <p class="body">In Korea, a BK21 education and research group in the Department of Korean Language and Literature at Yonsei University surveyed graduate faculty and students. Both were positive about using AI to find sources. But faculty held that researchers themselves should do the final interpretation and conclusions, while 62.5% of students wanted to use AI even for the last check. Guidance on AI use was needed, said 81.3% of students. The group is developing standards in three levels: no use, limited use and broad <span class="nw">use<sup class="fn" id="r61"><a href="#fn61">[61]</a></sup>.</span></p>
+    <div class="caveat"><b>Caveats</b> — Respondents volunteered, so the figures cannot be read as shares of all graduate students.</div>
+    <p class="src">
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2608.25678" target="_blank" rel="noopener">Angelini &amp; Lyrvall, Normative boundaries of AI in scientific work: Evidence from PhD researchers, arXiv:2608.25678v1 (Aug. 26, 2026)</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg i">[Institutional Report]</span>Source: Korean Council for University Education (KCUE), Guidelines on the Ethical Use of AI in Universities (Aug. 21, 2026; circulated to universities by the Ministry of Education, in Korean) — Stating the policy in the syllabus, types of permitted use, scope<br>
+      <span class="bdg n">[Press]</span>Source: <a href="https://www.kyosu.net/news/articleView.html?idxno=213819" target="_blank" rel="noopener">Kyosu Shinmun, Both Welcome AI for Finding Sources, but Professors and Students Part Ways at the Conclusion (Dec. 15, 2026, in Korean)</a> — Accessed Dec. 31, 2026
+    </p>
+    </details>
+  </div>
+
+  <div class="item" id="t12">
+    <div class="no">12</div>
+    <h2>Instructors say AI cuts the time to make materials but adds time to review them</h2>
+    <p class="subtitle">State of the evidence: interviews and a poll (a preprint and a newspaper poll)</p>
+    <div class="hanmadi">Even instructors who make quizzes and materials with AI said their workload had not necessarily fallen.</div>
+    <p class="body do"><b>In class:</b> When you make materials with AI, plan review time from the start. Reviewing may be lighter if you begin with areas where you already know the right answer and with materials you will use for several semesters (our guess).</p>
+    <p class="keylimit"><b>Keep in mind</b> The evidence is group interviews with 29 people at one university and an online poll. Time was not actually measured.</p>
+    <details class="more" id="m12"><summary>See the evidence <small>2 sources</small></summary>
+    <p class="body">In a study that interviewed 29 STEM instructors at a large U.S. public university, they said AI saved time in creating materials from scratch but added time spent looking over, fixing and checking what it <span class="nw">produced<sup class="fn" id="r62"><a href="#fn62">[62]</a></sup>.</span></p>
+    <p class="body">Faculty in Korea already use AI heavily as well. When the newspaper Kyosu Shinmun asked 332 professors nationwide in October, 47.7% said they use generative AI every day for research or class preparation, and 75.7% said they need professional training to use it better. The most wanted topic was use tied to their own discipline <span class="nw">(63.6%)<sup class="fn" id="r63"><a href="#fn63">[63]</a></sup>.</span></p>
+    <div class="caveat"><b>Caveats</b> — These are changes instructors felt for themselves. In the Kyosu Shinmun poll, 90.0% of respondents were in their 50s or older and 58.4% were in the humanities and social sciences, so the situation of STEM or younger faculty may differ.</div>
+    <p class="src">
+      <span class="bdg p">[Preprint]</span>Source: <a href="https://arxiv.org/abs/2603.04001" target="_blank" rel="noopener">de Silva et al., STEM Faculty Perspectives on Generative AI in Higher Education, arXiv:2603.04001v1</a> — Accessed Dec. 29, 2026<br>
+      <span class="bdg n">[Press]</span>Source: <a href="https://www.kyosu.net/news/articleView.html?idxno=211866" target="_blank" rel="noopener">Kyosu Shinmun (Korean faculty newspaper), Professors: “We Use AI Every Day and Want to Learn It Properly” (Nov. 2, 2026, in Korean)</a> — Accessed Dec. 31, 2026
+    </p>
+    </details>
+  </div>
+
+  <div class="sechead" id="sec5">⑤ Five Checks for the New Semester</div>
+  <div class="item" id="check">
+    <h2>Five things to check before Spring 2027</h2>
+    <div class="pbox">
+      <p class="lead">Spring 2027 classes begin on Monday, February 22. Syllabi are due to be posted at least two weeks before course registration opens. With undergraduate registration opening on February 10, that means <b>by Wednesday, January 27</b> at the <span class="nw">latest<sup class="fn"><a href="#fn1">[1]</a></sup>.</span> For the actual entry deadline, follow the notice from the Academic Affairs Team. Do Check 1 before then and the rest before classes begin. We have grouped what you can use right away into five checks. Skip any you already do. If you pick only one, we suggest Check 1: not because its effect is proven, but because it takes the least work and sets the baseline for the others. <b>These are this issue’s suggestions, not tested prescriptions.</b></p>
+      <h3 id="check1">1. Have you stated the AI scope of each activity? <span class="ref">(Trends <a href="#t8">8</a>, <a href="#t10">10</a>)</span></h3>
+      <div class="tablewrap"><table class="gtab stack ex" role="table" style="background:#fff"><tr class="hd" role="row"><th scope="col" role="columnheader">Activity (example)</th><th scope="col" role="columnheader">AI scope</th><th scope="col" role="columnheader">Sentence for the syllabus</th></tr><tr role="row"><td role="cell">In-class quizzes and exams</td><td role="cell">No AI</td><td role="cell"><span class="say">AI tools may not be used in in-class quizzes and exams. The purpose is to check whether you can apply the basic principles yourself.</span><br><button type="button" class="cp" aria-label="In-class quizzes and exams: copy text">Copy text</button></td></tr><tr role="row"><td role="cell">Problem-set homework</td><td role="cell">Solve first; AI for explanations only</td><td role="cell"><span class="say">Work through the homework yourself first. Where you are stuck, you may have AI explain, but you may not have it write the solution or the answer. Do not enter the homework problem word for word; ask about the concept or step you are stuck on in your own words. If you asked AI, write at the end of the homework which tool you used, what you asked about, and how you checked that it was right. The purpose of this homework is to practice building a solution yourself.</span><br><button type="button" class="cp" aria-label="Problem-set homework: copy text">Copy text</button></td></tr><tr role="row"><td role="cell">Lab and assignment reports</td><td role="cell">Assistance only</td><td role="cell"><span class="say">Write the interpretation of the data and the conclusions yourself. You may use AI only to have concepts explained or to polish sentences you have already written, and you may not use it to create or alter measurements. The purpose of this assignment is to build your ability to read data and make judgments. If you used AI, state at the end of the report which tool you used, for which parts, and how you checked and corrected the result.</span><br><button type="button" class="cp" aria-label="Lab and assignment reports: copy text">Copy text</button></td></tr><tr role="row"><td role="cell">Data analysis and design projects</td><td role="cell">Use as a tool</td><td role="cell"><span class="say">You may use AI as an analysis and design tool. Materials you may enter into AI are [the analysis data handed out in class and public materials]. Do not enter anything else. Indicate the parts where you used AI and submit how you checked that the results are correct. Verifying AI’s output is also a goal of this project. You must be able to explain what you submit if asked.</span><br><button type="button" class="cp" aria-label="Data analysis and design projects: copy text">Copy text</button></td></tr></table></div>
+      <p class="note"><button type="button" class="cp all">Copy the opening text and all four activities</button></p>
+      <p class="note"><b>Where and in what order.</b> Put these in the learning ethics (학습 윤리) or course policy (교과 정책(방침)) field of your <span class="nw">syllabus<sup class="fn"><a href="#fn1">[1]</a></sup>.</span> Start with the following text.</p>
+      <div class="saybox"><span class="say">The scope of AI use in this course differs by activity and is set out below. If you want to use AI in an activity that is not listed, ask the instructor first. Do not enter assignment instructions, problems or course materials that are not public into AI tools. Materials that may be entered are listed separately for each activity.</span><br><button type="button" class="cp">Copy text</button></div>
+      <p class="note">Below that, choose from the table only the activities your course has, and adjust the names and reasons. In terms of KCUE’s three types, ‘No AI’ corresponds to prohibited use, ‘Solve first; AI for explanations only’ and ‘Assistance only’ to limited use, and ‘Use as a tool’ to permitted use (our classification). Change the text in square brackets to fit your class. Issue 7 offered policy text for a whole course; this issue offers sentences for each activity. For a fuller course-level policy, use the ‘limited use’ text in the <a href="https://dgistctl.github.io/trend/en/vol7/#sec3">Issue 7 practice box</a> and add that the activity-level sentences take precedence.</p>
+      <p class="note"><b>Entering materials.</b> The input restriction comes first because the KCUE guidelines say not to enter non-public assignment materials into AI <span class="nw">tools<sup class="fn"><a href="#fn39">[39]</a></sup>.</span> If the materials may be made public, add “The problems and materials for this activity may be entered into AI tools.” to the end of that activity’s text, and for homework delete the sentence that contains ‘Do not enter the homework problem word for word’.</p>
+      <p class="note">Writing it down will not prevent everything. Hold activities that count heavily toward the grade in class, or pair them with a check from <a href="#check2">Check 2</a>. If an activity needs a particular paid AI, state an alternative as well.</p>
+      <h3 id="check2">2. Is there a chance to see students do it without AI? <span class="ref">(Trends <a href="#t4">4</a>, <a href="#t5">5</a>)</span></h3>
+      <p class="note">If you add new checks, start with once or twice a semester. The number is our suggestion. We do not yet know how reliable a single round of questions is, so keep the points small; if you raise the points, raise the number of rounds too (<a href="#t5">Trend 5</a>). Activities moved into class under Check 4 replace existing ones, so do not count them here.</p>
+      <p class="note"><b>You already have a supervised written exam</b> → You do not need anything new. Just state in the exam notice how smart glasses and wireless earphones will be handled.</p>
+      <p class="note"><b>You have a large assignment the exam does not cover (report, code, design)</b> → Pick one, point to one spot in the student’s work and ask why they did it that way. In a lab course, point to one graph or value at the end of the session. Let students who find speaking difficult answer in writing.</p>
+      <p class="note"><b>You have many students</b> → At 5 minutes each, 100 students take more than 8 hours of questioning alone. Instead, name one step from the last homework and have students write on paper for 5 minutes in class why they did it that way. At one minute per sheet, reading takes about 1 hour 40 minutes. If you question only some students orally, say so at the start of the semester and use it to check rather than to score.</p>
+      <h3 id="check3">3. Have you set the order in which AI is used? <span class="ref">(Trends <a href="#t1">1</a>, <a href="#t2">2</a>)</span></h3>
+      <p class="note">‘Try it first → ask where you are stuck → close AI and redo.’ If you add only one step, add the last.</p>
+      <p class="note"><b>You are providing an AI tutor</b> → Check whether it is set to give answers directly or to give hints. Hints have not always been better (<a href="#t2">Trend 2</a>).</p>
+      <p class="note"><b>Students use a general chatbot</b> → Give them this prompt.</p>
+      <div class="saybox"><span class="say">Do not give me the final answer. First ask me three questions to find out what I already know, then guide me while letting me do each next step myself. When we finish, give me one similar problem and correct my solution.</span><br><button type="button" class="cp">Copy text</button></div>
+      <p class="note">The prompt is condensed from the first of three emails in the Chilean experiment. That experiment used a chatbot made for the course, so we do not know whether it would work the same with a general <span class="nw">chatbot<sup class="fn"><a href="#fn22">[22]</a></sup>.</span></p>
+      <p class="note"><b>You have students ask AI to look over a solution or proof</b> → Have them pick one of its comments and write how they checked whether it was right, then explain that part again in class, aloud or in writing. AI’s comments can be wrong, and there are cases of students following wrong <span class="nw">ones<sup class="fn"><a href="#fn27">[27]</a></sup>.</span> AI can also write the reasons for them, which is why you should hear the explanation directly. This method is our suggestion.</p>
+      <h3 id="check4">4. How much do unsupervised online points count? <span class="ref">(Trend <a href="#t7">7</a>)</span></h3>
+      <p class="note">Take last semester’s gradebook and change all online quiz, discussion and login points to full marks. This assumes that AI did them.</p>
+      <p class="note"><b>Many students’ grades change</b> → Those points weigh heavily on grades. Move some of them to checks in class.</p>
+      <p class="note"><b>Almost nothing changes and the weight is small</b> → There is no hurry to change.</p>
+      <p class="note"><b>Almost nothing changes but the weight is large</b> → Most students already have full marks, or the order is similar to exam scores, so the points add little information. Keep them as practice and lower the weight.</p>
+      <p class="note"><b>You must hold an online exam</b> → Lower its weight, and tell students in advance that they may be asked to explain their answers afterward, how students will be selected, when it will happen, and how they can give their account. In the Korea University case, what students objected to was precisely the selection criteria and the two days’ <span class="nw">notice<sup class="fn"><a href="#fn10">[10]</a></sup>.</span> Do not conclude misconduct from a single question or a detection result.</p>
+      <h3 id="check5">5. Have you divided the work between AI and people? <span class="ref">(Trends <a href="#t6">6</a>, <a href="#t12">12</a>)</span></h3>
+      <p class="note"><b>Grading.</b> As a default, keep student answers out of AI, and have a person look at the paper and settle the score. The reasons are in <a href="#t6">Trend 6</a>.</p>
+      <p class="note"><b>Making materials.</b> Set aside review time first. Solve and fix the first few questions yourself and time it, and you can estimate a semester’s worth. If you used AI for class materials, disclose that too.</p>
+    </div>
+  </div>
+
+  <div class="sechead" id="sec6">⑥ Editor’s Lens</div>
+  <div class="lensbox">
+    <h3>What recurs across the twelve trends</h3>
+    <p>Several trends come back to the same question: <b>does AI assist what students should do, or replace it?</b> The studies in <a href="#t2">Trend 2</a> and the STEM meta-analysis in <a href="#t3">Trend 3</a> offer support for this distinction. Some results do not fit. In one study, students using a learning mode that guides step by step scored lower on an immediate test, and at Maryland the grades of students who never used the tutor were also lower. An individual student’s way of using AI does not explain everything, so assignments and the climate of the class need to be looked at together. ‘Assist or replace’ is a leading hypothesis, not a conclusion.</p>
+  </div>
+
+  <div class="lensbox">
+    <h3>More checks can mean fewer assignments that demand long thought</h3>
+    <p>More supervised exams and in-class assessment make the evidence firmer, but not without a cost. The MIT report worries that leaning on in-class assessment weakens the incentive to work hard on difficult assignments. That is why we keep new checks to ‘once or twice’ a semester, and why online points moved into class should replace existing activities, not add to them. What MIT recommends instead are oral exams, semester-long portfolios, and confirming work done outside through conversation in <span class="nw">class<sup class="fn" id="r64"><a href="#fn64">[64]</a></sup>.</span></p>
+  </div>
+
+  <div class="lensbox">
+    <h3>From the student’s seat</h3>
+    <p>Students have to follow different rules in every course at once. Activity-level policies are precise, but if five courses write them in five ways, students end up confused. Just matching the wording within a major would ease the burden.</p>
+  </div>
+
+  <div class="lensbox">
+    <h3>What does not carry over to DGIST</h3>
+    <p>Most of the large experiments come from U.S. universities. It is better not to use effect sizes from other universities as forecasts for our own classes.</p>
+  </div>
+
+  <div class="lensbox">
+    <h3>What remains uncertain</h3>
+    <p>Of the 48 sources in this issue, 35 are manuscripts that have not been peer reviewed or whose review we could not confirm (24), or press reports (11). Five are journal articles, and for 3 of those we could not open the full text and relied on abstracts or the research team’s summary. AI tools change even within a semester, so there is no guarantee that results obtained with 2025 tools will hold in 2027. On the ability to carry out experiments, learning effects in courses taught in English, and effects over several semesters, we found no reliable material this time.</p>
+  </div>
+
+  <div class="sechead" id="notes">Basis Notes</div>
+  <details class="more" id="fnbox"><summary>Show 64 notes <small>They open by themselves when you click a [number] in the text</small></summary>
+  <div class="endnotes">
+    <p class="basis" id="fn1"><b>Basis [1]</b> DGIST Guidelines on Curriculum Operation and Completion, Article 15 (syllabi to be posted at least two weeks before course registration opens) and Form No. 2; 2027 academic calendar on the DGIST website (undergraduate registration Feb. 10–12, first semester begins Feb. 22). January 27 is a date we calculated / Accessed Dec. 31, 2026 <a class="back" href="#r1" aria-label="Back to note 1 in the text">↩ Back</a></p>
+    <p class="basis" id="fn2"><b>Basis [2]</b> 7,200 students, 19 universities, 55 classes, spring 2025–spring 2026. Among the 30 AI classes included in the analysis (one class could use several functions), 25 had a course-information and Q&amp;A tool, 19 a coach that asks questions instead of answering, and 18 a practice-problem tutor. Class level 0.26 SD (95% CI 0.02–0.51, P=0.038); student level 0.32 SD (0.06–0.59, P=0.019). The learning analysis covers 44 class-semesters and 4,768 students, estimated as the difference in change from earlier years’ grades. Of 67 class-semesters in all, 23 are missing from the grade analysis. The class-level regression was not preregistered either; the authors say it is nearly identical to the registered student-level analysis. ‘Try or explain first’ is the authors’ description (p.7) / Results, p.3–4, 7, 15, 31, Fig. 2 / Accessed Dec. 29–30, 2026 <a class="back" href="#r2" aria-label="Back to note 2 in the text">↩ Back</a></p>
+    <p class="basis" id="fn3"><b>Basis [3]</b> 2,379 students, 30 instructors, fall 2025. In the same-course comparison sample (1,353 students, 22 instructors) final grades were −4.12 points (−0.37 SD). On the 4-point scale the gap was 0.11 points (0.13 SD); the authors say the 100-point grade is the finer measure. LMS engagement such as discussion replies and quiz attempts fell by 0.90 SD. Assignment submission did not differ significantly, so the authors conclude that activities other than assignments declined / Abstract, p.14, p.21–22 / Accessed Dec. 29–30, 2026 <a class="back" href="#r3" aria-label="Back to note 3 in the text">↩ Back</a></p>
+    <p class="basis" id="fn4"><b>Basis [4]</b> Full sample −2.88 points (standard error 1.60, significant only at the 10% level); the authors say mismatched courses and grading standards may be the reason / p.21 / Accessed Dec. 29–30, 2026 <a class="back" href="#r4" aria-label="Back to note 4 in the text">↩ Back</a></p>
+    <p class="basis" id="fn5"><b>Basis [5]</b> Key messages (p.1), “Should AI use be controlled across all assessments?” (p.4–5) / Accessed Dec. 29–30, 2026 <a class="back" href="#r5" aria-label="Back to note 5 in the text">↩ Back</a></p>
+    <p class="basis" id="fn6"><b>Basis [6]</b> Limits of process records p.4; proposal for real-time interaction and orals p.6(b) / Accessed Dec. 29–30, 2026 <a class="back" href="#r6" aria-label="Back to note 6 in the text">↩ Back</a></p>
+    <p class="basis" id="fn7"><b>Basis [7]</b> First KAIST AI Education Roundtable, Dec. 22, 2026; to take effect in Spring 2027 / UNN, Dec. 23, 2026 / Accessed Dec. 29–30, 2026 <a class="back" href="#r7" aria-label="Back to note 7 in the text">↩ Back</a></p>
+    <p class="basis" id="fn8"><b>Basis [8]</b> Four levels: no use, assistive use, use as a tool (writing code, fixing errors and so on), free use. At every level that allows AI, its use must be disclosed / Herald Business and Asia Business Daily, Dec. 30, 2026 / Accessed Dec. 31, 2026 <a class="back" href="#r8" aria-label="Back to note 8 in the text">↩ Back</a></p>
+    <p class="basis" id="fn9"><b>Basis [9]</b> Telling students the permitted range and disclosure method for each assignment, and disclosing AI use in materials (p.38); not relying on detection software alone, and review by a person (p.20); not making a particular paid service effectively mandatory (p.26); a voluntary code with no legal force (p.3). A draft revision of the 2022 principles; the final version may differ / page numbers of the draft PDF / Accessed Dec. 29–30, 2026 <a class="back" href="#r9" aria-label="Back to note 9 in the text">↩ Back</a></p>
+    <p class="basis" id="fn10"><b>Basis [10]</b> About 17% were flagged. Answering the question did not in itself establish misconduct. Final sanctions had not been reported / Money Today, Dec. 22, 2026 (citing News1); that some of those flagged were taking a make-up exam is from News1, Dec. 21; that some scores were restored is from MS Today / Accessed Dec. 31, 2026 <a class="back" href="#r10" aria-label="Back to note 10 in the text">↩ Back</a></p>
+    <p class="basis" id="fn11"><b>Basis [11]</b> 19 universities 0.26 (95% CI 0.02–0.51). Maryland: estimates of −4.12 points (standard error 1.80) and −2.88 points (1.60), divided by the comparison group’s standard deviations of 11.09 and 10.10 points, with ±1.96 × standard error. The mathematics value is the estimate from a model that includes publication bias, 0.50 (95% CrI 0.00–0.72); before correction it was 0.52 (0.32–0.72). STEM meta-analysis μ=0.076±0.254; the abstract does not say what ± means / Table 3 of the Maryland paper; the respective papers / Accessed Dec. 29–30, 2026 <a class="back" href="#r11" aria-label="Back to note 11 in the text">↩ Back</a></p>
+    <p class="basis" id="fn12"><b>Basis [12]</b> Engagement −0.07 SD (P=0.60), satisfaction −0.11 SD (P=0.29), student level / p.4. This means not significant; it does not prove ‘no change’ / Accessed Dec. 29–30, 2026 <a class="back" href="#r12" aria-label="Back to note 12 in the text">↩ Back</a></p>
+    <p class="basis" id="fn13"><b>Basis [13]</b> STEM, 1,253 students, −2.21 points (standard error 2.94, −0.21 SD); humanities, 401 students, −2.81 points (standard error 0.96, −0.53 SD; significant at 5% by the marks in Table 5, at 1% by the text); social sciences, education and policy, 725 students, −3.50 points (−0.41 SD, not significant) / Section 6.2, Table 5 / Accessed Dec. 29–30, 2026 <a class="back" href="#r13" aria-label="Back to note 13 in the text">↩ Back</a></p>
+    <p class="basis" id="fn14"><b>Basis [14]</b> Full sample: first-generation students −5.10 points, other students −2.23 points, a difference of −2.87. In the same-course sample the difference was −3.89 points. Original wording: “the most consistent dimension of differential treatment effects”. Several subgroups were compared, and precision varies by measure and sample / Section 6.1, Table 4 / Accessed Dec. 29–30, 2026 <a class="back" href="#r14" aria-label="Back to note 14 in the text">↩ Back</a></p>
+    <p class="basis" id="fn15"><b>Basis [15]</b> Two pre-lab assignments for an inorganic chemistry lab at a Spanish university (one with AI, one without). Time was self-reported. Students rated the information from AI as less clear and less accurate than existing materials / Abstract / Accessed Dec. 29–30, 2026 <a class="back" href="#r15" aria-label="Back to note 15 in the text">↩ Back</a></p>
+    <p class="basis" id="fn16"><b>Basis [16]</b> Problems on Gauss’s law; group difference in change in concept-test accuracy p=0.07 (not significant at the 5% level). The analysis did not account for clustering within groups, and the authors also urge caution about causal readings. Only 57 students remained after four weeks, so the later group difference cannot be read as a delayed effect / Abstract, limitations (p.26–27) / Accessed Dec. 31, 2026 <a class="back" href="#r16" aria-label="Back to note 16 in the text">↩ Back</a></p>
+    <p class="basis" id="fn17"><b>Basis [17]</b> About 15% of students used the tutor at least once; two instructors were using the hint-giving tutor mode at the end of the semester; of the 10 instructors with the tutor who answered the survey, 0 said they had built it into an assignment. Instructors could choose the materials and response mode. The three excluded instructors are described on p.12; the analysis plan was registered after all data were collected but before analysis (p.18) / p.6–7, 12, 17–18, 30 / Accessed Dec. 29–30, 2026 <a class="back" href="#r17" aria-label="Back to note 17 in the text">↩ Back</a></p>
+    <p class="basis" id="fn18"><b>Basis [18]</b> Unadjusted means in the same-course comparison sample: comparison 90.22, tutor users 85.19 (97 students), non-users 85.66 (644 students) / Table 2 (p.42), authors’ interpretation §7.1 / Accessed Dec. 29–30, 2026 <a class="back" href="#r18" aria-label="Back to note 18 in the text">↩ Back</a></p>
+    <p class="basis" id="fn19"><b>Basis [19]</b> Two sessions on neural networks, comparing the same 54 students in two classes. Difference from the standard mode −16.5 pp (95% CI −25.4 to −7.5); worksheet +14.4 pp. The learning-mode class was already 19.3 pp ahead on the pretest, so the worksheet gap is hard to take at face value; the immediate test gap stays at −16.5 pp after adjusting for the pretest. In the session compared with an instructor’s lecture the gap was −13.0 pp (−21.2 to −4.9). Acceptance status is as stated by the authors / Abstract, Table 2, limitations / Accessed Dec. 29–30, 2026 <a class="back" href="#r19" aria-label="Back to note 19 in the text">↩ Back</a></p>
+    <p class="basis" id="fn20"><b>Basis [20]</b> Fischer, Rau &amp; Rilke (Dec. 2025, IZA DP No. 18338): two microeconomics texts, a 25-question test without AI. Details are cited from the Middlebury paper’s summary; the 0.21 SD difference between groups was confirmed in the abstract of the IZA paper (full text not read). Not counted among our sources / 2607.08849 p.72–73 / Accessed Dec. 29–30, 2026 <a class="back" href="#r20" aria-label="Back to note 20 in the text">↩ Back</a></p>
+    <p class="basis" id="fn21"><b>Basis [21]</b> “raises subsequent test scores in four of the six experiments”: +0.18, +0.22, +0.78, +0.13–0.14 SD. In experiments that also had a no-AI group, the guided group’s values diverge: −0.01 SD (Bastani et al., high school), −0.07 SD (Bassner et al.), −0.12 SD (Franco et al.), +0.86 SD (Hou et al.). The exceptions are one step-by-step tutor and one written guide. We checked the original only for the Chilean experiment (+0.22); the other five are cited from the Middlebury paper’s summary / Section 5.3 (p.23–24), Appendix B.7 (p.71–73) / Accessed Dec. 29–30, 2026 <a class="back" href="#r21" aria-label="Back to note 21 in the text">↩ Back</a></p>
+    <p class="basis" id="fn22"><b>Basis [22]</b> Seven sections of econometrics. Instructions on how to use AI (289 students): final exam 0.218 SD (standard error 0.100), pass rate +12.8 pp (comparison 64.6%); in an analysis of 194 business majors, significant only on written-answer questions. Encouragement to use (303 students): no effect on the midterm. The author built the tool, and only about 75–80% of enrolled students are in the analysis. The instructions may have spread to the comparison group / Abstract, Table 3, Appendix D / Accessed Dec. 29–30, 2026 <a class="back" href="#r22" aria-label="Back to note 22 in the text">↩ Back</a></p>
+    <p class="basis" id="fn23"><b>Basis [23]</b> 211 participants in the first session. Immediate 7.2 pp (0.28 SD); one week later 3.9 pp (0.21 SD, p=0.068, comparison mean 50.0%). The change between the two time points is itself not significant (p=0.321). Estimates excluding rule violations are in footnote 19 (p.16) / Introduction, results / Accessed Dec. 29–30, 2026 <a class="back" href="#r23" aria-label="Back to note 23 in the text">↩ Back</a></p>
+    <p class="basis" id="fn24"><b>Basis [24]</b> Chat logs were classified as augmentation (working with AI) 61%, automation (having AI do the work) 9%, mixed 27% (46, 7, 20 people). Test differences one week later: augmentation +0.24 SD (p=0.095), automation −0.24 SD (p=0.538), neither significant at the 5% level. The automation group’s essay advantage fell to −0.14 SD (p=0.023 for the decline). The mixed group, which both delegated writing and asked for explanations, was at +0.28 SD one week later (p=0.220) / Original “While descriptive” / Accessed Dec. 29–30, 2026 <a class="back" href="#r24" aria-label="Back to note 24 in the text">↩ Back</a></p>
+    <p class="basis" id="fn25"><b>Basis [25]</b> 63 students (31 and 32), first semester of 2025–2026, 30-question test. Immediate 27.28 vs. 20.06; five weeks later 26.94 vs. 19.94, out of 30. The comparison is between a morning and an evening class, not random assignment, and the researcher taught both. The gap is unusually large, so we take only the direction (our judgment). Neither class’s score fell significantly over the five weeks, so the difference comes from how much was learned at first / Table 2, methods / Accessed Dec. 29–30, 2026 <a class="back" href="#r25" aria-label="Back to note 25 in the text">↩ Back</a></p>
+    <p class="basis" id="fn26"><b>Basis [26]</b> An experiment in a programming course that taught students how to ask in four ways (covered in <a href="https://dgistctl.github.io/trend/en/vol6/">Issue 6</a>). The ability to ask in order to learn improved, but final exams did not differ significantly between the ways. 1,024 assigned, 431 in the final analysis; mean final scores in the four conditions 67.2–71.0% (F(3,427)=1.12, p=0.339). There was no comparison group without any instruction. These figures differ from those in Issue 6 (979 assigned); this issue follows the revised version (v2) / p.2, Table 2 (p.8) / Accessed Dec. 29–30, 2026 <a class="back" href="#r26" aria-label="Back to note 26 in the text">↩ Back</a></p>
+    <p class="basis" id="fn27"><b>Basis [27]</b> The averages are for the 16 of 30 proof pairs, across two assignments, that began with a gap in the logic. Because groups were defined by the first score, regression to the mean may be part of the gain. Participants were volunteers from one course, and the authors use the statistical tests only as descriptive aids / Abstract, Sections 5.1 and 5.2.2, limitations / Accessed Dec. 31, 2026 <a class="back" href="#r27" aria-label="Back to note 27 in the text">↩ Back</a></p>
+    <p class="basis" id="fn28"><b>Basis [28]</b> 49 of 85 papers, 59 effect sizes, I²=96.32%, prediction interval g −1.52 to 3.20, corrected (RoBMA) μ=0.076±0.254. The authors note that in 33 studies reporting large effects (the denominator is not in the abstract) the two groups’ learning activities were not comparable to begin with / Abstract / Accessed Dec. 29–30, 2026 <a class="back" href="#r28" aria-label="Back to note 28 in the text">↩ Back</a></p>
+    <p class="basis" id="fn29"><b>Basis [29]</b> 37 studies, 74 effect sizes, 6,061 students, g=0.52 (95% CrI 0.32–0.72); fifth edition 0.57. University and above 0.40 (0.12–0.70, 11 studies). Added to teaching 0.68 (27), stand-alone tool 0.21 (8), replacing the instructor 0.09 (4, −0.35–0.52) / Abstract, TLDR, Table 1; literature search Oct. 1, 2026 / Accessed Dec. 29–30, 2026 <a class="back" href="#r29" aria-label="Back to note 29 in the text">↩ Back</a></p>
+    <p class="basis" id="fn30"><b>Basis [30]</b> 10 studies, 11 effect sizes, 1,069 students (6 studies of university students), g=0.14 (95% CI −0.18 to 0.47). AI not allowed in the test −0.06 (−0.36 to 0.24), allowed 0.76 (0.24 to 1.28). 4 randomized experiments, 6 quasi-experiments / p.14–17 / Accessed Dec. 29–30, 2026 <a class="back" href="#r30" aria-label="Back to note 30 in the text">↩ Back</a></p>
+    <p class="basis" id="fn31"><b>Basis [31]</b> “beyond the capacities of individual educators” / Policy proposal 2 (p.8). Verification at program level, not course by course p.6(d). Wearables p.2, 5. “Controlled conditions however do not necessarily exclude AI use” (p.8) / Accessed Dec. 29–30, 2026 <a class="back" href="#r31" aria-label="Back to note 31 in the text">↩ Back</a></p>
+    <p class="basis" id="fn32"><b>Basis [32]</b> 30,722 AI users among undergraduates in the 2025 student survey (80 universities). ‘Often’ and ‘very often’ together make 79.4% / KEDI press release, Nov. 26, 2026. Largest difference in higher-order learning 0.23 points out of 4 / Financial News, same day / Accessed Dec. 29–30, 2026 <a class="back" href="#r32" aria-label="Back to note 32 in the text">↩ Back</a></p>
+    <p class="basis" id="fn33"><b>Basis [33]</b> Interviewed once a year, October 2023–October 2026. Of the other six, three allowed AI from the start and came to similar worries, two kept restrictions throughout, and one saw it as irrelevant to their discipline. These are faculty members’ accounts; student ability was not measured / Abstract, results / Accessed Dec. 31, 2026 <a class="back" href="#r33" aria-label="Back to note 33 in the text">↩ Back</a></p>
+    <p class="basis" id="fn34"><b>Basis [34]</b> Two courses taught by one instructor at one university. The order was not varied: the AI test came the week after the no-AI test, so differences in topic difficulty or progress may be mixed in. Students with high first scores also had less room to improve (ceiling effect) / Abstract, results, limitations / Accessed Dec. 31, 2026 <a class="back" href="#r34" aria-label="Back to note 34 in the text">↩ Back</a></p>
+    <p class="basis" id="fn35"><b>Basis [35]</b> Final-exam notices at major universities in the Seoul area; cases approved in advance by the instructor are excepted / Herald Business, Dec. 10, 2026 / Accessed Dec. 29–30, 2026 <a class="back" href="#r35" aria-label="Back to note 35 in the text">↩ Back</a></p>
+    <p class="basis" id="fn36"><b>Basis [36]</b> 247 students, 3 assignments, 546 exams. Explanation–code quality ρ=−0.073 (95% CI −0.205 to 0.063, n=216); explanation–GPA ρ=0.419 (0.294 to 0.523, n=214); average cost at most $1.37 per exam; all 5 appeals on explanation scores among 461 graded exams upheld. “One reading, which these data do not test …”. In 148 of 216 code evaluations for assignment 3, AI wrongly deducted points by blaming students for flaws in the supplied files; the corrected correlation was still near zero at 0.002. TA hours are estimates from memory / Abstract, cost, limitations §7 / Accessed Dec. 29–30, 2026 <a class="back" href="#r36" aria-label="Back to note 36 in the text">↩ Back</a></p>
+    <p class="basis" id="fn37"><b>Basis [37]</b> 36 students in fall 2025, 37 in spring 2026; 30 and 32 survey responses. Voice costs were covered by a $99 monthly subscription. Agreement among the grading models (Krippendorff’s α) after seeing one another’s opinions was 0.86 and 0.90. This is a field report on a system the authors built themselves; comparison with blinded expert grading is left as future work / Abstract, Section 3.2, Section 4 / Accessed Dec. 31, 2026 <a class="back" href="#r37" aria-label="Back to note 37 in the text">↩ Back</a></p>
+    <p class="basis" id="fn38"><b>Basis [38]</b> Correlation between the same student’s two scores +0.313 (95% CI 0.182 to 0.432, n=212), on different assignments a median of 3 weeks apart. The 0.34 is from a human oral exam in a class of 628 students (Ellis et al. 2026) as cited in this paper; 21 staff spent about 180 hours / §2, §5.6 / Accessed Dec. 29–30, 2026 <a class="back" href="#r38" aria-label="Back to note 38 in the text">↩ Back</a></p>
+    <p class="basis" id="fn39"><b>Basis [39]</b> Types of permitted AI use and stating the policy in the syllabus (p.10–11); a statement that research activities are not covered (preface); no entry of non-public material such as student submissions (p.17, 24); explaining the policy in the first class (p.14); a smaller share for online exams (p.28); a short oral discussion to confirm where needed (p.29). Not legally binding / PDF page numbers / Accessed Dec. 29–30, 2026 <a class="back" href="#r39" aria-label="Back to note 39 in the text">↩ Back</a></p>
+    <p class="basis" id="fn40"><b>Basis [40]</b> 20 papers drawn from the 60 of 76 examinees who consented to AI grading, compared with human grading. Against the first, blinded grading: r=0.92, 1.13 points lenient on average, mean absolute error 1.30. After the author saw the AI scores and adjusted: r=0.97, 0.68 and 0.85 points. The one case of a mixed-up paper came from the 15 regraded papers. The author recommends that a person review every score before it is recorded, and that adopting institutions first check agreement on their own papers / Abstract, §4.1, §4.3, §5.3 / Accessed Dec. 29–30, 2026 <a class="back" href="#r40" aria-label="Back to note 40 in the text">↩ Back</a></p>
+    <p class="basis" id="fn41"><b>Basis [41]</b> 932 mock answers, 6 fields, 5 versions of the GPT-5 family. The authors conclude it is an aid to human grading, not a replacement / Abstract, methods / Accessed Dec. 29–30, 2026 <a class="back" href="#r41" aria-label="Back to note 41 in the text">↩ Back</a></p>
+    <p class="basis" id="fn42"><b>Basis [42]</b> One undergraduate computer science course, 3,041 answers. Mean bias on a 10-point scale −0.55 (DeepSeek), +1.28 (Qwen), +0.06 (Gemini); across all answers 15% for the instructor and 5–7% for AI. The share of feedback pointing out a misconception was classified automatically from words such as ‘incorrect’; whether the comments were right was not measured / Abstract, Tables 1 and 3 / Accessed Dec. 29–30, 2026 <a class="back" href="#r42" aria-label="Back to note 42 in the text">↩ Back</a></p>
+    <p class="basis" id="fn43"><b>Basis [43]</b> 57 reports drawn at random from 150 on one engineering physics experiment, GPT-5.4, 10-point scale. Rank correlation ρ=0.38; means 7.91 (AI) vs. 8.63 (instructor); mean absolute error 1.01. Part of the gap comes from information lost in converting equations and figures to text. Original “not interchangeable with instructor grading” / Abstract, results / Accessed Dec. 29–30, 2026 <a class="back" href="#r43" aria-label="Back to note 43 in the text">↩ Back</a></p>
+    <p class="basis" id="fn44"><b>Basis [44]</b> 761 essays by 125 students at Cambridge, Manchester Metropolitan and Nottingham. Grade agreement was 63% for Cambridge (all supervised exam answers), 53% for Nottingham and 35% for Manchester Metropolitan (all coursework). Values combine the scores of three AI models (an ensemble). The report says this falls short of the level needed for any grading use. Overall range 35–65% / Summary report p.2–4, 6; university press release (May 22, 2026) / Accessed Dec. 29–30, 2026 <a class="back" href="#r44" aria-label="Back to note 44 in the text">↩ Back</a></p>
+    <p class="basis" id="fn45"><b>Basis [45]</b> “At this time, AI Agents cannot be identified or blocked by vendors of learning technology working in isolation” / Executive Summary. The standard it recommends adopting is the IETF’s HTTP Message Signatures / Accessed Dec. 29–30, 2026 <a class="back" href="#r45" aria-label="Back to note 45 in the text">↩ Back</a></p>
+    <p class="basis" id="fn46"><b>Basis [46]</b> “there is no fail-safe way to block agentic cheating” / The Star’s reprint of the New York Times article / Accessed Dec. 29–30, 2026 <a class="back" href="#r46" aria-label="Back to note 46 in the text">↩ Back</a></p>
+    <p class="basis" id="fn47"><b>Basis [47]</b> 6,698 randomly assigned proctored retention items (college math placement tests, Q3 2020–Q4 2025); cumulative odds ratio over 11 quarters 0.75 (CI 0.56–0.98), so the odds of a correct answer fell by about 25%; in unsupervised assessments the odds rose by 85%. Estimated by comparing word problems with graph problems. Limitation: “we do not observe AI use directly” / Abstract, results / Accessed Dec. 29–30, 2026 <a class="back" href="#r47" aria-label="Back to note 47 in the text">↩ Back</a></p>
+    <p class="basis" id="fn48"><b>Basis [48]</b> Chirikov: one U.S. university, more than 500,000 grades; the share of A’s rose 13 percentage points in courses with much writing and coding, more so where assignments weigh more. Zumel Dumlao et al.: one U.S. university, 138,386 students and 72,730 course sections; for courses most exposed to AI, 0.010 points (not significant) to 0.071 points (significant) on a 4-point scale, “small and sensitive to COVID modeling choices” / Chirikov abstract; Dumlao abstract, p.24–25 / Accessed Dec. 29–30, 2026 <a class="back" href="#r48" aria-label="Back to note 48 in the text">↩ Back</a></p>
+    <p class="basis" id="fn49"><b>Basis [49]</b> If comments lead to substantial changes, the board must approve it again. Misconduct may not be judged by detection tools alone, and students must be notified and given a chance to respond / Inside Higher Ed, Dec. 16, 2026 / Accessed Dec. 31, 2026 <a class="back" href="#r49" aria-label="Back to note 49 in the text">↩ Back</a></p>
+    <p class="basis" id="fn50"><b>Basis [50]</b> “almost any written assignment”; recommendations for course-level policies, a common menu and stated reasons; against relying on detectors / Report, opening of Chapter 3, Sections 2.6, 3.1.8, 3.1.9 / Accessed Dec. 29–30, 2026 <a class="back" href="#r50" aria-label="Back to note 50 in the text">↩ Back</a></p>
+    <p class="basis" id="fn51"><b>Basis [51]</b> “Four-Option Menu of Acceptable AI Use Policies”, “should you wish” / <a href="https://facultygovernance.mit.edu/node/2065">Letter</a> from the Chair of the MIT Faculty (Aug. 25, 2026) / Accessed Dec. 29–30, 2026 <a class="back" href="#r51" aria-label="Back to note 51 in the text">↩ Back</a></p>
+    <p class="basis" id="fn52"><b>Basis [52]</b> Semi-structured interviews with 20 undergraduates at 12 U.S. universities. The student said they worried the instructor would think badly of them if they attached every prompt. The study did not measure the effect of policies / ‘Belief vs Behavior Mismatch’ section (p.6) / Accessed Dec. 29–30, 2026 <a class="back" href="#r52" aria-label="Back to note 52 in the text">↩ Back</a></p>
+    <p class="basis" id="fn53"><b>Basis [53]</b> From students entering in fall 2026; 22 courses and more than 300 plans of study revised / Purdue press release, Aug. 19, 2026 / Accessed Dec. 29–30, 2026 <a class="back" href="#r53" aria-label="Back to note 53 in the text">↩ Back</a></p>
+    <p class="basis" id="fn54"><b>Basis [54]</b> 2026: 20 universities, 164 courses, 20,541 students; 105 faculty programs, 8,543 participants. 2027: 40 universities / UNN, Dec. 21, 2026 / Accessed Dec. 29–30, 2026 <a class="back" href="#r54" aria-label="Back to note 54 in the text">↩ Back</a></p>
+    <p class="basis" id="fn55"><b>Basis [55]</b> Fall 2024, 53 courses, 1,368 students (module 758, comparison 610), posttest 4 days later. Knowledge of how AI works F(1, 1364.58)=45.87; evaluating AI output, time × group F(1, 171)=1.53, p=0.22 (174 students drawn at random) / Summary by Carnegie Mellon’s Eberly Center / Accessed Dec. 29–30, 2026 <a class="back" href="#r55" aria-label="Back to note 55 in the text">↩ Back</a></p>
+    <p class="basis" id="fn56"><b>Basis [56]</b> Oct. 1–16, 2026, online, 1,000 students. The maximum sampling error of ±4.4 pp given in the article differs from the value for a simple random sample of 1,000 (about ±3.1 pp), so we do not use it in the text / UNN / Accessed Dec. 29–30, 2026 <a class="back" href="#r56" aria-label="Back to note 56 in the text">↩ Back</a></p>
+    <p class="basis" id="fn57"><b>Basis [57]</b> About 9% at 20 U.S. universities (researchers’ estimate); 32% at 7 UK institutions (11% said about half the time or more, Sep.–Dec. 2025); 47% in France (practice assignments). Questions and timing differ, so these cannot be compared side by side / OECD report p.2, Box 1 (p.3) / Accessed Dec. 29–30, 2026 <a class="back" href="#r57" aria-label="Back to note 57 in the text">↩ Back</a></p>
+    <p class="basis" id="fn58"><b>Basis [58]</b> About 180 universities; from 1 case in 2023 to 12 in 2026 (through August). Data the ministry submitted to a member of the National Assembly / Asia Business Daily, Nov. 26, 2026 / Accessed Dec. 31, 2026 <a class="back" href="#r58" aria-label="Back to note 58 in the text">↩ Back</a></p>
+    <p class="basis" id="fn59"><b>Basis [59]</b> 231 students at Bar-Ilan University, 329 at the University of Colorado Boulder. ‘Serious violation’ combines the top two ratings. Self-reported survey / Abstract, results / Accessed Dec. 31, 2026 <a class="back" href="#r59" aria-label="Back to note 59 in the text">↩ Back</a></p>
+    <p class="basis" id="fn60"><b>Basis [60]</b> 3,785 respondents; latent class analysis, four types at 44, 34, 16 and 7% (101% in total because of rounding); daily or weekly use 53% (3,722 answered) / Tables 2 and 4 / Accessed Dec. 29–30, 2026 <a class="back" href="#r60" aria-label="Back to note 60 in the text">↩ Back</a></p>
+    <p class="basis" id="fn61"><b>Basis [61]</b> A survey of one humanities department; the article does not give the number of respondents / Kyosu Shinmun, Dec. 15, 2026 / Accessed Dec. 31, 2026 <a class="back" href="#r61" aria-label="Back to note 61 in the text">↩ Back</a></p>
+    <p class="basis" id="fn62"><b>Basis [62]</b> Group interviews with 29 STEM instructors; original “has not necessarily reduced their workload” / Discussion / Accessed Dec. 29–30, 2026 <a class="back" href="#r62" aria-label="Back to note 62 in the text">↩ Back</a></p>
+    <p class="basis" id="fn63"><b>Basis [63]</b> Oct. 25–28, 2026, Google survey; multiple answers were allowed for desired training topics / Kyosu Shinmun, Nov. 2, 2026 / Accessed Dec. 31, 2026 <a class="back" href="#r63" aria-label="Back to note 63 in the text">↩ Back</a></p>
+    <p class="basis" id="fn64"><b>Basis [64]</b> “overemphasizing in-class evaluations means reducing students’ incentive to invest themselves in the difficult, time-intensive p-sets and projects …” / MIT report, Section 3.1.2 / Accessed Dec. 29–30, 2026 <a class="back" href="#r64" aria-label="Back to note 64 in the text">↩ Back</a></p>
+  </div>
+  </details>
+  <div class="sechead" id="refs">References (48)</div>
+  <ol class="refs">
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2611.19099" target="_blank" rel="noopener">Li et al., Instructor-designed AI improves learning in a randomized trial across 19 universities, arXiv:2611.19099v1 (Nov. 14, 2026)</a><small>Trend <a href="#t1">1</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://doi.org/10.26300/y3f8-vh05" target="_blank" rel="noopener">Liu et al., The Effects of Course-Integrated AI Tutoring on Student Performance and Engagement, EdWorkingPaper <span class="nw">26-1598</span> (Oct. 2026)</a><small>Trend <a href="#t1">1</a></small></li>
+    <li><span class="bdg r">[Research]</span><a href="https://doi.org/10.1021/acs.jchemed.6c00496" target="_blank" rel="noopener">Fernández et al., Evaluating Generative AI in Chemistry Prelabs: Efficiency Gains without Measurable Learning Benefits, Journal of Chemical Education 103(12), 7357–7365 (Nov. 17, 2026)</a><small>Trend <a href="#t1">1</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2611.28951" target="_blank" rel="noopener">Hahn et al., AI-generated support, worked examples, and script-based learning in undergraduate physics, arXiv:2611.28951v1 (Nov. 21, 2026)</a><small>Trend <a href="#t1">1</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2607.08849" target="_blank" rel="noopener">Contractor &amp; Reyes, Experimental Evidence on the Learning Impact of Generative AI, arXiv:2607.08849v2 (Oct. 4, 2026)</a><small>Trend <a href="#t2">2</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://docs.iza.org/dp18513.pdf" target="_blank" rel="noopener">Gallegos, Guidance Over Adoption: Experimental Evidence on AI-Assisted Learning, IZA DP No. 18513 (Mar. 2026)</a><small>Trend <a href="#t2">2</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2612.22620" target="_blank" rel="noopener">Lyu, Chung &amp; Zhang, Do AI Learning Modes Improve Learning Outcomes? An Empirical Study in AI Education, arXiv:2612.22620v1 (Dec. 14, 2026)</a><small>Trend <a href="#t2">2</a></small></li>
+    <li><span class="bdg r">[Research]</span><a href="https://doi.org/10.46328/ijte.8779" target="_blank" rel="noopener">Alamri &amp; Alhalafawy, Effects of Partial vs. Full Cognitive Offloading with Generative AI on Learning Retention, IJTE 9(4), 1023–1045 (Jul. 15, 2026)</a><small>Trend <a href="#t2">2</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2602.16033" target="_blank" rel="noopener">Xiao et al., Bridging GenAI policy and practice, arXiv:2602.16033v2</a><small>Trend <a href="#t2">2</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2612.48392" target="_blank" rel="noopener">Kontorovich, Wallach &amp; Malek, Engaging with fallible and negotiable feedback: Undergraduates revise their proofs after dialogue with an LLM, arXiv:2612.48392v1 (Dec. 30, 2026)</a><small>Trend <a href="#t2">2</a></small></li>
+    <li><span class="bdg r">[Research]</span><a href="https://doi.org/10.1007/s10462-026-11665-9" target="_blank" rel="noopener">Boolzen et al., Evidence of impact and interpretational limits of generative AI in STEM education, Artificial Intelligence Review 59(10), 223 (Aug. 25, 2026)</a><small>Trend <a href="#t3">3</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2601.18685" target="_blank" rel="noopener">Strohmaier et al., LLAMA LIMA: A Living Meta-Analysis on the Effects of Generative AI on Learning Mathematics (Version 6, 11/26), arXiv:2601.18685</a><small>Trend <a href="#t3">3</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2605.04779" target="_blank" rel="noopener">Maier et al., A meta-analysis of the effect of generative AI on productivity and learning in programming, arXiv:2605.04779v1 (May 6, 2026)</a><small>Trend <a href="#t3">3</a></small></li>
+    <li><span class="bdg i">[Institutional Report]</span><a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/12/assessing-students-in-an-age-of-ai_582ce3a0/880142bc-en.pdf" target="_blank" rel="noopener">OECD, Assessing students in an age of AI (Dec. 14, 2026)</a><small>Trends <a href="#t4">4</a>, <a href="#t10">10</a></small></li>
+    <li><span class="bdg n">[Press]</span><a href="https://www.heraldk.com/article/2026121023460328126" target="_blank" rel="noopener">Herald Business, Universities at ‘War With AI Cheating’ (Dec. 10, 2026, in Korean)</a><small>Trend <a href="#t4">4</a></small></li>
+    <li><span class="bdg i">[Institutional Report]</span><a href="https://www.fnnews.com/news/202611261147323869" target="_blank" rel="noopener">Korean Educational Development Institute (KEDI), press release on KEDI Brief No. 22, 2026 (Nov. 26, 2026, in Korean)</a><small>Trends <a href="#t4">4</a>, <a href="#t8">8</a>, <a href="#t10">10</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2612.09002" target="_blank" rel="noopener">Meng et al., What Counts as Evidence of Student Judgment? A Four-Year Longitudinal Study, arXiv:2612.09002v1 (Dec. 5, 2026)</a><small>Trend <a href="#t4">4</a></small></li>
+    <li><span class="bdg r">[Research]</span><a href="https://doi.org/10.1007/s10639-026-14178-8" target="_blank" rel="noopener">Beimel et al., Rethinking student examinations in STEM education in the age of generative AI: evidence from a controlled experiment, Education and Information Technologies 31 (Oct. 26, 2026)</a><small>Trend <a href="#t4">4</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2611.26836" target="_blank" rel="noopener">Sarne et al., Explain Your Code: AI-Based Examination at Class Scale, arXiv:2611.26836v1 (Nov. 19, 2026)</a><small>Trend <a href="#t5">5</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2603.18221" target="_blank" rel="noopener">Rizakos &amp; Ipeirotis, Scalable and Personalized Oral Assessments Using Voice AI, arXiv:2603.18221v2 (May 15, 2026)</a><small>Trend <a href="#t5">5</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2611.13217" target="_blank" rel="noopener">AlGhamdi, Reliability of Claude Code as an Agentic AI Grading System for Handwritten University Exams, arXiv:2611.13217v3</a><small>Trend <a href="#t6">6</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2610.09460" target="_blank" rel="noopener">Zhao, Jiao &amp; Xu, Beyond Score Accuracy: Examining the Diagnostic Quality of LLM-Generated Structured Assessment in Higher Education, arXiv:2610.09460v1</a><small>Trend <a href="#t6">6</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2612.05548" target="_blank" rel="noopener">Ni et al., Design and Evaluation of a Generative AI-Supported Feedback System in Electrical and Electronic Engineering, paper presented at AAEE 2026 (Australasian Association for Engineering Education), arXiv:2612.05548v1</a><small>Trend <a href="#t6">6</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2603.20412" target="_blank" rel="noopener">Abreu et al., Exploring the potential of ChatGPT for feedback and evaluation in experimental physics, arXiv:2603.20412v2 (Jun. 22, 2026)</a><small>Trend <a href="#t6">6</a></small></li>
+    <li><span class="bdg i">[Institutional Report]</span><a href="https://www.cam.ac.uk/stories/ai-university-essay-grading" target="_blank" rel="noopener">University of Cambridge et al., AI in University Assessment: Evaluating the Opportunities and Risks of Automated Marking (May 2026)</a><small>Trend <a href="#t6">6</a></small></li>
+    <li><span class="bdg i">[Institutional Report]</span>Korean Council for University Education (KCUE), Guidelines on the Ethical Use of AI in Universities (Aug. 21, 2026; circulated to universities by the Ministry of Education, in Korean)<small>Trends <a href="#t6">6</a>, <a href="#t7">7</a>, <a href="#t8">8</a>, <a href="#t10">10</a>, <a href="#t11">11</a> · Checked from the document (no online address)</small></li>
+    <li><span class="bdg i">[Institutional Report]</span><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=291471" target="_blank" rel="noopener">Ministry of Education (Korea), draft Ethical Principles for AI in Education 2026 (Dec. 16, 2026, in Korean)</a><small>Trends <a href="#t6">6</a>, <a href="#t8">8</a></small></li>
+    <li><span class="bdg o">[Open Resource]</span><a href="https://community.blackboard.com/pages/ai-agents-in-pedagogy" target="_blank" rel="noopener">Blackboard, Responding to the Threat of AI Agents in Pedagogy (Feb. 2026)</a><small>Trend <a href="#t7">7</a></small></li>
+    <li><span class="bdg n">[Press]</span><a href="https://www.thestar.com.my/tech/tech-news/2026/08/16/ai-agents-are-taking-entire-online-courses-for-cheating-students" target="_blank" rel="noopener">The Star (reprinting The New York Times), AI agents are taking entire online courses for cheating students (Aug. 16, 2026)</a><small>Trend <a href="#t7">7</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2605.21629" target="_blank" rel="noopener">Rismanchian et al., Faster Completion, Less Learning: Generative AI Reduced Study Time on Math Problems and the Knowledge They Build, arXiv:2605.21629v3 (Jul. 13, 2026)</a><small>Trend <a href="#t7">7</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://escholarship.org/uc/item/80x8d3qd" target="_blank" rel="noopener">Chirikov, Artificial Intelligence and Grade Inflation, UC Berkeley CSHE (May 2026)</a><small>Trend <a href="#t7">7</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2607.21534" target="_blank" rel="noopener">Zumel Dumlao et al., Generative AI Availability, Grades, and Student Satisfaction at a Large University, arXiv:2607.21534v3 (Oct. 14, 2026)</a><small>Trend <a href="#t7">7</a></small></li>
+    <li><span class="bdg n">[Press]</span><a href="https://www.mt.co.kr/society/2026/12/22/2026122209503061159" target="_blank" rel="noopener">Money Today, More Than 120 Caught Using AI by a ‘Trap Question’: Uproar Over a Korea University Final (Dec. 22, 2026, in Korean)</a><small>Trend <a href="#t7">7</a></small></li>
+    <li><span class="bdg n">[Press]</span><a href="https://news.unn.net/news/articleView.html?idxno=603121" target="_blank" rel="noopener">UNN (Korean university newspaper), KAIST Redesigns University Education for the AI Era, From Teaching and Assessment to Admissions (Dec. 23, 2026, in Korean)</a><small>Trend <a href="#t8">8</a></small></li>
+    <li><span class="bdg n">[Press]</span><a href="https://biz.heraldcorp.com/article/10984023" target="_blank" rel="noopener">Herald Business, Seoul National University Student Suspended for One Month Over ‘AI Cheating’; Trouble Continues Despite a Run of AI Guidelines (Dec. 30, 2026, in Korean)</a><small>Trend <a href="#t8">8</a></small></li>
+    <li><span class="bdg n">[Press]</span><a href="https://www.insidehighered.com/news/student-success/academic-life/2026/12/16/suny-moves-protect-learning-ai-era" target="_blank" rel="noopener">Inside Higher Ed, SUNY Moves to Protect Learning in the AI Era (Dec. 16, 2026)</a><small>Trend <a href="#t8">8</a></small></li>
+    <li><span class="bdg i">[Institutional Report]</span><a href="https://aiandeducation.mit.edu/report/" target="_blank" rel="noopener">MIT, Report of MIT’s Ad Hoc Committee on AI Use in Teaching, Learning, and Research Training (Aug. 13, 2026)</a><small>Trend <a href="#t8">8</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2605.29090" target="_blank" rel="noopener">Kim et al., “It’s OK Because…”: The Wild West of Student Rationalization of AI Use in Academic Writing, arXiv:2605.29090v1 (May 2026)</a><small>Trend <a href="#t8">8</a></small></li>
+    <li><span class="bdg i">[Institutional Report]</span><a href="https://www.purdue.edu/newsroom/2026/Q3/purdues-ai-competency-graduation-requirement-begins-in-every-undergraduate-degree-program/" target="_blank" rel="noopener">Purdue University, Purdue’s AI competency graduation requirement begins in every undergraduate degree program (Aug. 19, 2026)</a><small>Trend <a href="#t9">9</a></small></li>
+    <li><span class="bdg n">[Press]</span><a href="https://news.unn.net/news/articleView.html?idxno=602965" target="_blank" rel="noopener">UNN, 164 Courses Developed or Revised in the First Year of ‘Basic AI Education’ Support for Universities (Dec. 21, 2026, in Korean)</a><small>Trend <a href="#t9">9</a></small></li>
+    <li><span class="bdg r">[Research]</span><a href="https://doi.org/10.1016/j.compedu.2026.105640" target="_blank" rel="noopener">Connell Pensky et al., Can asynchronous learning modules about generative AI increase students’ knowledge, skills, and self-efficacy for genAI?, Computers &amp; Education 250, 105640 (2026)</a><small>Trend <a href="#t9">9</a></small></li>
+    <li><span class="bdg n">[Press]</span><a href="https://news.unn.net/news/articleView.html?idxno=601319" target="_blank" rel="noopener">UNN, 99.4% of University Students Have Used Generative AI (Dec. 15, 2026, in Korean)</a><small>Trend <a href="#t10">10</a></small></li>
+    <li><span class="bdg n">[Press]</span><a href="https://view.asiae.co.kr/article/2026112609394682874" target="_blank" rel="noopener">Asia Business Daily, Ministry of Education to Survey AI Cheating in Midterms and Finals Again (Nov. 26, 2026, in Korean)</a><small>Trend <a href="#t10">10</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2612.39289" target="_blank" rel="noopener">Ben-Zion et al., A hint or the solution: Cross-national patterns of AI use and perceived academic integrity in physics homework, arXiv:2612.39289v1 (Dec. 23, 2026)</a><small>Trend <a href="#t10">10</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2608.25678" target="_blank" rel="noopener">Angelini &amp; Lyrvall, Normative boundaries of AI in scientific work: Evidence from PhD researchers, arXiv:2608.25678v1 (Aug. 26, 2026)</a><small>Trend <a href="#t11">11</a></small></li>
+    <li><span class="bdg n">[Press]</span><a href="https://www.kyosu.net/news/articleView.html?idxno=213819" target="_blank" rel="noopener">Kyosu Shinmun, Both Welcome AI for Finding Sources, but Professors and Students Part Ways at the Conclusion (Dec. 15, 2026, in Korean)</a><small>Trend <a href="#t11">11</a></small></li>
+    <li><span class="bdg p">[Preprint]</span><a href="https://arxiv.org/abs/2603.04001" target="_blank" rel="noopener">de Silva et al., STEM Faculty Perspectives on Generative AI in Higher Education, arXiv:2603.04001v1</a><small>Trend <a href="#t12">12</a></small></li>
+    <li><span class="bdg n">[Press]</span><a href="https://www.kyosu.net/news/articleView.html?idxno=211866" target="_blank" rel="noopener">Kyosu Shinmun (Korean faculty newspaper), Professors: “We Use AI Every Day and Want to Learn It Properly” (Nov. 2, 2026, in Korean)</a><small>Trend <a href="#t12">12</a></small></li>
+  </ol>
+  <p class="contact"><b>Contact:</b> <a href="mailto:ctl@dgist.ac.kr">Center for Teaching &amp; Learning (ctl@dgist.ac.kr)</a></p>
+  <div class="policy policy-bottom">
+    <b>Editorial policy</b> Material from the 12 months before publication · applicability to higher education · checked against the originals (where an original could not be opened, the source line says so) · a basis note for every figure · source types: <span class="bdg r">[Research]</span> <span class="bdg p">[Preprint]</span> <span class="bdg i">[Institutional Report]</span> <span class="bdg o">[Open Resource]</span> <span class="bdg n">[Press]</span> ([Preprint] = manuscript not peer reviewed, or peer review not confirmed · [Institutional Report] = document issued by an institution, not peer reviewed · [Open Resource] = text published by a company or individual, not a test of effectiveness) · Badges show the form of publication, not the strength of the evidence. For strength, see the ‘state of the evidence’ line in each trend · ‘In class’ suggestions and the checklist are proposals by DGIST CTL and have not been tested for effectiveness.</div>
+
+</div>
+</div>
+
+<div class="footer">
+  <b>DGIST CTL AI in Teaching Trend Report · Vol. 2, No. 1 (Jan. 2027) · Issue 8</b><br>
+  Inquiries: Center for Teaching &amp; Learning (<a href="mailto:ctl@dgist.ac.kr">ctl@dgist.ac.kr</a>) | Topic: AI in Teaching: Where Do We Stand? — Twelve Trends for January 2027<br>
+  References: arXiv · EdWorkingPapers · IZA · UC Berkeley CSHE · University of Cambridge · Artificial Intelligence Review · IJTE · Journal of Chemical Education · Computers &amp; Education · Education and Information Technologies · OECD · MIT · Purdue University · Blackboard · Ministry of Education (Korea) · KCUE · KEDI · UNN · Herald Business · Money Today · Asia Business Daily · Kyosu Shinmun · Inside Higher Ed · The Star<br><br>
+  This report reflects the independent judgment of DGIST CTL and receives no external sponsorship.<br>
+  Its contents represent the views of the original authors and may differ from the official position of DGIST CTL. Please cite the original sources when quoting.<br><br>
+  <a href="../">← All issues</a>
+</div>
+
+
+<script>
+(function () {
+  var ISSUES = [
+    [1, 'Vol. 1, No. 1 (Apr. 2026)', 'What Global Universities Are Doing Right Now'],
+    [2, 'Vol. 1, No. 2 (May 2026)', 'Automating Course Materials with AI Pipelines'],
+    [3, 'Vol. 1, No. 3 (Jun. 2026)', "How an AI Tutor Was Designed: Dissecting Harvard's PS2 Pal"],
+    [4, 'Vol. 1, No. 4 (Jul. 2026)', 'Assessment Reform in the AI Era: From Detecting AI to Designing for Evidence of Learning'],
+    [5, 'Vol. 1, No. 5 (Sep. 2026)', 'A Semester With the AI Tutor On — What Remains as Learning'],
+    [6, 'Vol. 1, No. 6 (Oct. 2026)', 'Assessing the Power to Ask — For Growth, Not Selection'],
+    [7, 'Vol. 1, No. 7 (Dec. 2026)', 'Even the Specifications Were Written by the Agent — What to Grade Instead of the Product'],
+    [8, 'Vol. 2, No. 1 (Jan. 2027) · Issue 8', 'AI in Teaching: Where Do We Stand? — Twelve Trends for January 2027']
+  ];
+  var vol = parseInt(document.body.getAttribute('data-vol'), 10);
+  var cur = ISSUES.filter(function (i) { return i[0] === vol; })[0];
+  var article = document.querySelector('.article');
+  if (!article || !cur) return;
+
+  var toc = document.querySelector('.toc');
+  var nav = document.getElementById('railnav');
+  var links = [];
+  if (toc && nav) {
+    toc.querySelectorAll('a').forEach(function (a) {
+      var b = document.createElement('a');
+      b.href = a.getAttribute('href'); b.textContent = a.textContent;
+      nav.appendChild(b); links.push(b);
+    });
+    var targets = links.map(function (l) { return document.querySelector(l.getAttribute('href')); }).filter(Boolean);
+    function setActive() {
+      var y = window.scrollY + 120, idx = 0;
+      targets.forEach(function (t, i) { if (t.offsetTop <= y) idx = i; });
+      links.forEach(function (l, i) { l.classList.toggle('on', i === idx); });
+    }
+    window.addEventListener('scroll', setActive, { passive: true }); setActive();
+  }
+
+  var h1 = document.querySelector('.hero h1');
+  var title = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : document.title;
+  var year = (cur[1].match(/(\d{4})/) || [,''])[1];
+  var no = cur[1].match(/No\. (\d)/)[1];
+  var cite = 'DGIST Center for Teaching & Learning. (' + year + '). ' + title + '. AI in Teaching Trend Report, 2(1). ' + 'https://dgistctl.github.io/trend/en/vol8/';
+  var ct = document.getElementById('citetext'); if (ct) ct.textContent = cite;
+  var cb = document.getElementById('copycite');
+  if (cb) cb.addEventListener('click', function () {
+    var done = function () { cb.textContent = 'Copied'; setTimeout(function () { cb.textContent = 'Copy citation'; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(cite).then(done);
+    else { var ta = document.createElement('textarea'); ta.value = cite; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+  });
+
+  var end = document.createElement('div'); end.className = 'endmatter';
+  var seen = {}, refs = [];
+  [].forEach(function (a) {
+    var h = a.getAttribute('href'); if (!/^https?:/.test(h) || seen[h]) return;
+    seen[h] = 1; refs.push([a.textContent.replace(/\s+/g, ' ').trim(), h]);
+  });
+  if (refs.length) {
+    var hd = document.createElement('div'); hd.className = 'sechead'; hd.id = 'refs'; hd.textContent = 'References (' + refs.length + ')';
+    var ol = document.createElement('ol'); ol.className = 'refs';
+    refs.forEach(function (r) {
+      var li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('small');
+      a.href = r[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r[0];
+      var host = r[1].replace(/^https?:\/\//, '').split('/')[0].replace(/^www\./, '');
+      s.textContent = host;
+      li.appendChild(a); li.appendChild(s); ol.appendChild(li);
+    });
+    end.appendChild(hd); end.appendChild(ol);
+  }
+  var hd2 = document.createElement('div'); hd2.className = 'sechead'; hd2.textContent = 'Other issues';
+  var grid = document.createElement('div'); grid.className = 'issues';
+  ISSUES.filter(function (i) { return i[0] !== vol; }).reverse().forEach(function (i) {
+    var a = document.createElement('a'); a.href = '../vol' + i[0] + '/';
+    a.innerHTML = '<div class="v">' + i[1] + '</div><div class="t"></div>';
+    a.querySelector('.t').textContent = i[2]; grid.appendChild(a);
+  });
+  end.appendChild(hd2); end.appendChild(grid);
+  article.appendChild(end);
+  if (nav && refs.length) { var b = document.createElement('a'); b.href = '#refs'; b.textContent = 'References'; nav.appendChild(b); }
+})();
+</script>
+<script>
+(function () {
+  function put(text, btn) {
+    var o = btn.textContent, ok = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1600); };
+    var old = function () { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); var r = document.execCommand('copy'); t.remove(); if (r) ok(); else btn.textContent = 'Could not copy'; };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, old); else old();
+  }
+  var rows = [].slice.call(document.querySelectorAll('table.ex tr:not(.hd)'));
+  var say = function (r) { return r.querySelector('.say').textContent.trim(); };
+  rows.forEach(function (r) { var b = r.querySelector('button.cp'); b.addEventListener('click', function () { put(say(r), b); }); });
+  var boxes = [].slice.call(document.querySelectorAll('.saybox'));
+  boxes.forEach(function (r) { var b = r.querySelector('button.cp'); b.addEventListener('click', function () { put(say(r), b); }); });
+  var all = document.querySelector('button.cp.all');
+  if (all) all.addEventListener('click', function () { put(say(boxes[0]) + '\n' + rows.map(function (r) { return '- ' + r.cells[0].textContent.trim() + ': ' + say(r); }).join('\n'), all); });
+})();
+(function () {
+  var ds = [].slice.call(document.querySelectorAll('details.more')), all = document.getElementById('openall');
+  function reveal(id) {
+    var e = id && document.getElementById(decodeURIComponent(id)); if (!e) return;
+    for (var d = e.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    return e;
+  }
+  document.addEventListener('click', function (ev) { var a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (a) reveal(a.getAttribute('href').slice(1)); }, true);
+  function onHash() { var e = reveal(location.hash.slice(1)); if (e) e.scrollIntoView(); }
+  window.addEventListener('hashchange', onHash); if (location.hash) onHash();
+  var items = ds.filter(function (d) { return d.closest('.item'); });
+  if (all) { var label = function () { all.textContent = items.every(function (d) { return d.open; }) ? 'Collapse all evidence' : 'Expand all evidence'; };
+    all.addEventListener('click', function () { var o = !items.every(function (d) { return d.open; }); items.forEach(function (d) { d.open = o; }); label(); });
+    items.forEach(function (d) { d.addEventListener('toggle', label); }); }
+  var was = [];
+  window.addEventListener('beforeprint', function () { was = ds.map(function (d) { return d.open; }); ds.forEach(function (d) { d.open = true; }); });
+  window.addEventListener('afterprint', function () { ds.forEach(function (d, i) { d.open = was[i]; }); });
+})();
+</script>
+</body>
+</html>
